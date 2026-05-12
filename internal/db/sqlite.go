@@ -2,7 +2,6 @@ package db
 
 import (
 	"database/sql"
-	"log"
 	"os"
 	"path/filepath"
 
@@ -14,37 +13,56 @@ CREATE TABLE IF NOT EXISTS watchlist (
     symbol   TEXT NOT NULL,
     name     TEXT NOT NULL,
     added_at TEXT NOT NULL,
-    user_id  INTEGER DEFAULT 0,
-    PRIMARY KEY (symbol, user_id)
+    PRIMARY KEY (symbol)
 );
 
-CREATE TABLE IF NOT EXISTS holdings (
-    symbol   TEXT NOT NULL,
-    name     TEXT NOT NULL,
-    shares   REAL NOT NULL,
-    avg_cost REAL NOT NULL,
-    buy_date TEXT,
-    user_id  INTEGER DEFAULT 0,
-    PRIMARY KEY (symbol, user_id)
+CREATE TABLE IF NOT EXISTS signals (
+    id          TEXT PRIMARY KEY,
+    strategy    TEXT NOT NULL,
+    category    TEXT NOT NULL,
+    symbol      TEXT NOT NULL,
+    name        TEXT NOT NULL,
+    action      TEXT NOT NULL,
+    confidence  REAL NOT NULL,
+    price       REAL NOT NULL,
+    reason      TEXT NOT NULL,
+    indicators  TEXT NOT NULL DEFAULT '{}',
+    ai_comment  TEXT DEFAULT '',
+    created_at  TEXT NOT NULL
 );
 
-CREATE TABLE IF NOT EXISTS alerts (
-    id                 INTEGER PRIMARY KEY AUTOINCREMENT,
-    symbol             TEXT NOT NULL,
-    type               TEXT NOT NULL,
-    value              REAL NOT NULL,
-    enabled            INTEGER DEFAULT 1,
-    created_at         TEXT NOT NULL,
-    last_triggered_at  TEXT
+CREATE TABLE IF NOT EXISTS strategy_config (
+    name          TEXT PRIMARY KEY,
+    category      TEXT NOT NULL,
+    enabled       INTEGER DEFAULT 1,
+    params        TEXT NOT NULL DEFAULT '{}',
+    template_name TEXT DEFAULT '',
+    updated_at    TEXT NOT NULL
 );
 
-CREATE TABLE IF NOT EXISTS alert_logs (
-    id           INTEGER PRIMARY KEY AUTOINCREMENT,
-    alert_id     INTEGER NOT NULL,
-    symbol       TEXT NOT NULL,
-    price        REAL NOT NULL,
-    message      TEXT NOT NULL,
-    triggered_at TEXT NOT NULL
+CREATE TABLE IF NOT EXISTS pipelines (
+    id         TEXT PRIMARY KEY,
+    name       TEXT NOT NULL,
+    definition TEXT NOT NULL DEFAULT '{"nodes":[],"edges":[]}',
+    enabled    INTEGER DEFAULT 1,
+    created_at TEXT NOT NULL,
+    updated_at TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS datasource_config (
+    source_type TEXT NOT NULL,
+    provider    TEXT NOT NULL,
+    api_key     TEXT DEFAULT '',
+    config      TEXT DEFAULT '{}',
+    PRIMARY KEY (source_type)
+);
+
+CREATE TABLE IF NOT EXISTS advisor_config (
+    provider      TEXT PRIMARY KEY,
+    api_key       TEXT DEFAULT '',
+    model         TEXT DEFAULT '',
+    base_url      TEXT DEFAULT '',
+    system_prompt TEXT DEFAULT ''
 );
 `
 
