@@ -1,4 +1,4 @@
-.PHONY: run build test migrate
+.PHONY: run build test install-py
 
 run:
 	go run ./cmd/server
@@ -9,5 +9,5 @@ build:
 test:
 	go test ./internal/... -v
 
-migrate:
-	go run ./cmd/migrate
+install-py:
+	cd strategies && pip install -r requirements.txt
