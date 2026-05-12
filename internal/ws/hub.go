@@ -97,6 +97,15 @@ func (h *Hub) BroadcastQuote(quote interface{}) {
 	h.broadcast <- msg
 }
 
+func (h *Hub) BroadcastSignal(signal interface{}) {
+	data, _ := json.Marshal(signal)
+	msg, _ := json.Marshal(map[string]interface{}{
+		"type": "signal",
+		"data": json.RawMessage(data),
+	})
+	h.broadcast <- msg
+}
+
 func (h *Hub) BroadcastAlert(alert interface{}) {
 	data, _ := json.Marshal(alert)
 	msg, _ := json.Marshal(map[string]interface{}{
