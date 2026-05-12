@@ -8,14 +8,12 @@ class ApiClient {
   _headers() {
     return {
       'Content-Type': 'application/json',
-      ...auth.getAuthHeaders(),
     };
   }
 
   // REST API helpers
   async get(path) {
-    const res = await fetch(path, { headers: auth.getAuthHeaders() });
-    if (res.status === 401) { auth.logout(); return; }
+    const res = await fetch(path);
     if (!res.ok) throw new Error(`GET ${path} failed: ${res.status}`);
     return res.json();
   }
@@ -26,7 +24,6 @@ class ApiClient {
       headers: this._headers(),
       body: JSON.stringify(body),
     });
-    if (res.status === 401) { auth.logout(); return; }
     if (!res.ok) throw new Error(`POST ${path} failed: ${res.status}`);
     return res.json();
   }
@@ -37,7 +34,6 @@ class ApiClient {
       headers: this._headers(),
       body: JSON.stringify(body),
     });
-    if (res.status === 401) { auth.logout(); return; }
     if (!res.ok) throw new Error(`PUT ${path} failed: ${res.status}`);
     return res.json();
   }
@@ -45,18 +41,16 @@ class ApiClient {
   async del(path) {
     const res = await fetch(path, {
       method: 'DELETE',
-      headers: auth.getAuthHeaders(),
+      headers: this._headers(),
     });
-    if (res.status === 401) { auth.logout(); return; }
     if (!res.ok) throw new Error(`DELETE ${path} failed: ${res.status}`);
     return res.json();
   }
 
   // WebSocket connection
   connectWs() {
-    if (!auth.token) return;
     const protocol = location.protocol === 'https:' ? 'wss:' : 'ws:';
-    this.ws = new WebSocket(`${protocol}//${location.host}/ws?token=${auth.token}`);
+    this.ws = new WebSocket(`${protocol}//${location.host}/ws`);
 
     this.ws.onopen = () => {
       console.log('[WS] Connected');
