@@ -10,7 +10,6 @@ import (
 	"github.com/black-eleven/stock-monitor/internal/config"
 	"github.com/black-eleven/stock-monitor/internal/db"
 	"github.com/black-eleven/stock-monitor/internal/handler"
-	"github.com/black-eleven/stock-monitor/internal/middleware"
 	"github.com/black-eleven/stock-monitor/internal/model"
 	"github.com/black-eleven/stock-monitor/internal/qos"
 	"github.com/black-eleven/stock-monitor/internal/repo"
@@ -34,21 +33,10 @@ func main() {
 	watchlistRepo := repo.NewWatchlistRepo(database)
 	alertRepo := repo.NewAlertRepo(database)
 	holdingRepo := repo.NewHoldingRepo(database)
-	userRepo := repo.NewUserRepo(database)
-	inviteCodeRepo := repo.NewInviteCodeRepo(database)
 
 	// WebSocket Hub
-	hub := ws.NewHub(cfg.JwtSecret)
+	hub := ws.NewHub()
 	go hub.Run()
-
-	// Init admin user if first run
-	adminID, err := db.InitAdmin(database, cfg.AdminPassword, cfg.ExplicitAdminPassword)
-	if err != nil {
-		log.Fatalf("Failed to init admin: %v", err)
-	}
-	if adminID > 0 {
-		log.Printf("[MAIN] Initial admin created (id=%d), password printed in config logs above", adminID)
-	}
 
 	// QOS Client
 	qosClient := qos.NewClient(cfg.QosWsUrl)
@@ -69,27 +57,14 @@ func main() {
 	holdingH := handler.NewHoldingHandler(holdingRepo)
 	quoteH := handler.NewQuoteHandler(qosClient)
 	klineH := handler.NewKlineHandler(qosClient)
-	authH := handler.NewAuthHandler(userRepo, inviteCodeRepo, cfg.JwtSecret)
-	adminH := handler.NewAdminHandler(inviteCodeRepo)
 
 	r := gin.Default()
 	api := r.Group("/api")
-
-	// Public routes — no auth required
-	authH.Register(api)
-
-	// Protected routes — JWT required
-	authMW := middleware.AuthMiddleware(cfg.JwtSecret)
-	auth := api.Group("", authMW)
-	watchlistH.Register(auth)
-	alertH.Register(auth)
-	holdingH.Register(auth)
-	quoteH.Register(auth)
-	klineH.Register(auth)
-
-	// Admin routes
-	admin := auth.Group("/admin", middleware.AdminRequired())
-	adminH.Register(admin)
+	watchlistH.Register(api)
+	alertH.Register(api)
+	holdingH.Register(api)
+	quoteH.Register(api)
+	klineH.Register(api)
 
 	// WebSocket endpoint
 	r.GET("/ws", func(c *gin.Context) { hub.ServeWS(c.Writer, c.Request) })
@@ -99,8 +74,6 @@ func main() {
 	r.Static("/js", "./web/js")
 	r.StaticFile("/", "./web/index.html")
 	r.StaticFile("/index.html", "./web/index.html")
-	r.StaticFile("/login.html", "./web/login.html")
-	r.StaticFile("/admin.html", "./web/admin.html")
 
 	go func() {
 		log.Printf("Starting server on :%s", cfg.Port)

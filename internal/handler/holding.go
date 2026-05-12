@@ -4,7 +4,6 @@ import (
 	"net/http"
 	"time"
 
-	"github.com/black-eleven/stock-monitor/internal/middleware"
 	"github.com/black-eleven/stock-monitor/internal/model"
 	"github.com/black-eleven/stock-monitor/internal/repo"
 	"github.com/gin-gonic/gin"
@@ -26,7 +25,7 @@ func (h *HoldingHandler) Register(api *gin.RouterGroup) {
 }
 
 func (h *HoldingHandler) getAll(c *gin.Context) {
-	userID := middleware.GetUserID(c)
+	userID := 0
 	items, err := h.repo.GetAll(userID)
 	if err != nil {
 		c.JSON(http.StatusInternalServerError, gin.H{"error": "Failed to fetch holdings"})
@@ -36,7 +35,7 @@ func (h *HoldingHandler) getAll(c *gin.Context) {
 }
 
 func (h *HoldingHandler) add(c *gin.Context) {
-	userID := middleware.GetUserID(c)
+	userID := 0
 	var req struct {
 		Symbol  string  `json:"symbol"`
 		Name    string  `json:"name"`
@@ -70,7 +69,7 @@ func (h *HoldingHandler) add(c *gin.Context) {
 }
 
 func (h *HoldingHandler) update(c *gin.Context) {
-	userID := middleware.GetUserID(c)
+	userID := 0
 	symbol := c.Param("symbol")
 	var req map[string]interface{}
 	if err := c.ShouldBindJSON(&req); err != nil {
@@ -103,7 +102,7 @@ func (h *HoldingHandler) update(c *gin.Context) {
 }
 
 func (h *HoldingHandler) remove(c *gin.Context) {
-	userID := middleware.GetUserID(c)
+	userID := 0
 	symbol := c.Param("symbol")
 	if err := h.repo.Remove(userID, symbol); err != nil {
 		if err == repo.ErrNotFound {
