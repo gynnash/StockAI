@@ -4,18 +4,16 @@ import (
 	"net/http"
 	"time"
 
-	"github.com/black-eleven/stock-monitor/internal/model"
 	"github.com/black-eleven/stock-monitor/internal/repo"
 	"github.com/gin-gonic/gin"
 )
 
 type WatchlistHandler struct {
-	repo      *repo.WatchlistRepo
-	onChanged func()
+	repo *repo.WatchlistRepo
 }
 
-func NewWatchlistHandler(r *repo.WatchlistRepo, onChanged func()) *WatchlistHandler {
-	return &WatchlistHandler{repo: r, onChanged: onChanged}
+func NewWatchlistHandler(r *repo.WatchlistRepo) *WatchlistHandler {
+	return &WatchlistHandler{repo: r}
 }
 
 func (h *WatchlistHandler) Register(api *gin.RouterGroup) {
@@ -25,8 +23,7 @@ func (h *WatchlistHandler) Register(api *gin.RouterGroup) {
 }
 
 func (h *WatchlistHandler) getAll(c *gin.Context) {
-	userID := 0
-	items, err := h.repo.GetAll(userID)
+	items, err := h.repo.GetAll()
 	if err != nil {
 		c.JSON(http.StatusInternalServerError, gin.H{"error": "Failed to fetch watchlist"})
 		return
@@ -35,7 +32,6 @@ func (h *WatchlistHandler) getAll(c *gin.Context) {
 }
 
 func (h *WatchlistHandler) add(c *gin.Context) {
-	userID := 0
 	var req struct {
 		Symbol string `json:"symbol"`
 		Name   string `json:"name"`
@@ -44,12 +40,12 @@ func (h *WatchlistHandler) add(c *gin.Context) {
 		c.JSON(http.StatusBadRequest, gin.H{"error": "symbol and name are required"})
 		return
 	}
-	item := model.WatchlistItem{
+	item := repo.WatchlistItem{
 		Symbol:  req.Symbol,
 		Name:    req.Name,
 		AddedAt: time.Now().UTC().Format(time.RFC3339),
 	}
-	if err := h.repo.Add(userID, item); err != nil {
+	if err := h.repo.Add(item); err != nil {
 		if err == repo.ErrDuplicate {
 			c.JSON(http.StatusConflict, gin.H{"error": "Symbol already exists"})
 			return
@@ -57,16 +53,12 @@ func (h *WatchlistHandler) add(c *gin.Context) {
 		c.JSON(http.StatusInternalServerError, gin.H{"error": "Failed to add"})
 		return
 	}
-	if h.onChanged != nil {
-		h.onChanged()
-	}
 	c.JSON(http.StatusCreated, item)
 }
 
 func (h *WatchlistHandler) remove(c *gin.Context) {
-	userID := 0
 	symbol := c.Param("symbol")
-	if err := h.repo.Remove(userID, symbol); err != nil {
+	if err := h.repo.Remove(symbol); err != nil {
 		if err == repo.ErrNotFound {
 			c.JSON(http.StatusNotFound, gin.H{"error": "Symbol not found"})
 			return
