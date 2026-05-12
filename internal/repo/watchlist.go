@@ -4,7 +4,6 @@ import (
 	"database/sql"
 	"errors"
 
-	"github.com/black-eleven/stock-monitor/internal/model"
 	"github.com/mattn/go-sqlite3"
 )
 
@@ -13,40 +12,33 @@ var (
 	ErrNotFound  = errors.New("item not found")
 )
 
-type WatchlistRepo struct {
-	db *sql.DB
-}
+type WatchlistRepo struct{ db *sql.DB }
 
-func NewWatchlistRepo(db *sql.DB) *WatchlistRepo {
-	return &WatchlistRepo{db: db}
-}
+func NewWatchlistRepo(db *sql.DB) *WatchlistRepo { return &WatchlistRepo{db: db} }
 
-func (r *WatchlistRepo) GetAll(userID int) ([]model.WatchlistItem, error) {
-	rows, err := r.db.Query("SELECT symbol, name, added_at FROM watchlist WHERE user_id = ? ORDER BY added_at DESC", userID)
+func (r *WatchlistRepo) GetAll() ([]WatchlistItem, error) {
+	rows, err := r.db.Query("SELECT symbol, name, added_at FROM watchlist ORDER BY added_at DESC")
 	if err != nil {
 		return nil, err
 	}
 	defer rows.Close()
-
-	var items []model.WatchlistItem
+	var items []WatchlistItem
 	for rows.Next() {
-		var item model.WatchlistItem
+		var item WatchlistItem
 		if err := rows.Scan(&item.Symbol, &item.Name, &item.AddedAt); err != nil {
 			return nil, err
 		}
 		items = append(items, item)
 	}
 	if items == nil {
-		items = []model.WatchlistItem{}
+		items = []WatchlistItem{}
 	}
 	return items, nil
 }
 
-func (r *WatchlistRepo) Add(userID int, item model.WatchlistItem) error {
-	_, err := r.db.Exec(
-		"INSERT INTO watchlist (symbol, name, added_at, user_id) VALUES (?, ?, ?, ?)",
-		item.Symbol, item.Name, item.AddedAt, userID,
-	)
+func (r *WatchlistRepo) Add(item WatchlistItem) error {
+	_, err := r.db.Exec("INSERT INTO watchlist (symbol, name, added_at) VALUES (?, ?, ?)",
+		item.Symbol, item.Name, item.AddedAt)
 	if err != nil {
 		var sqliteErr sqlite3.Error
 		if errors.As(err, &sqliteErr) && sqliteErr.Code == sqlite3.ErrConstraint {
@@ -57,8 +49,8 @@ func (r *WatchlistRepo) Add(userID int, item model.WatchlistItem) error {
 	return nil
 }
 
-func (r *WatchlistRepo) Remove(userID int, symbol string) error {
-	result, err := r.db.Exec("DELETE FROM watchlist WHERE symbol = ? AND user_id = ?", symbol, userID)
+func (r *WatchlistRepo) Remove(symbol string) error {
+	result, err := r.db.Exec("DELETE FROM watchlist WHERE symbol = ?", symbol)
 	if err != nil {
 		return err
 	}
@@ -67,4 +59,10 @@ func (r *WatchlistRepo) Remove(userID int, symbol string) error {
 		return ErrNotFound
 	}
 	return nil
+}
+
+type WatchlistItem struct {
+	Symbol  string `json:"symbol"`
+	Name    string `json:"name"`
+	AddedAt string `json:"addedAt"`
 }
