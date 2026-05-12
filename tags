@@ -1,0 +1,327 @@
+!_TAG_FILE_FORMAT	2	/extended format; --format=1 will not append ;" to lines/
+!_TAG_FILE_SORTED	1	/0=unsorted, 1=sorted, 2=foldcase/
+!_TAG_PROGRAM_AUTHOR	Darren Hiebert	/dhiebert@users.sourceforge.net/
+!_TAG_PROGRAM_NAME	Exuberant Ctags	//
+!_TAG_PROGRAM_URL	http://ctags.sourceforge.net	/official site/
+!_TAG_PROGRAM_VERSION	5.9~svn20110310	//
+Add	internal/repo/alert.go	/^func (r *AlertRepo) Add(userID int, rule model.AlertRule) (int, error) {$/;"	f	language:Go
+Add	internal/repo/holding.go	/^func (r *HoldingRepo) Add(userID int, h model.Holding) error {$/;"	f	language:Go
+Add	internal/repo/watchlist.go	/^func (r *WatchlistRepo) Add(userID int, item model.WatchlistItem) error {$/;"	f	language:Go
+AdvisorConfig	internal/model/config.go	/^type AdvisorConfig struct {$/;"	t	language:Go
+AlertEvent	internal/alert/engine.go	/^type AlertEvent struct {$/;"	t	language:Go
+AlertHandler	internal/handler/alert.go	/^type AlertHandler struct {$/;"	t	language:Go
+AlertRepo	internal/repo/alert.go	/^type AlertRepo struct {$/;"	t	language:Go
+AppendLog	internal/repo/alert.go	/^func (r *AlertRepo) AppendLog(log model.AlertLog) error {$/;"	f	language:Go
+BroadcastAlert	internal/ws/hub.go	/^func (h *Hub) BroadcastAlert(alert interface{}) {$/;"	f	language:Go
+BroadcastQuote	internal/ws/hub.go	/^func (h *Hub) BroadcastQuote(quote interface{}) {$/;"	f	language:Go
+Client	internal/ws/client.go	/^type Client struct {$/;"	t	language:Go
+Close	internal/qos/client.go	/^func (c *QosClient) Close() {$/;"	f	language:Go
+Config	internal/config/config.go	/^type Config struct {$/;"	t	language:Go
+Connect	internal/qos/client.go	/^func (c *QosClient) Connect() {$/;"	f	language:Go
+DataSourceConfig	internal/model/config.go	/^type DataSourceConfig struct {$/;"	t	language:Go
+Engine	internal/alert/engine.go	/^type Engine struct {$/;"	t	language:Go
+ErrDuplicate	internal/repo/watchlist.go	/^	ErrDuplicate = errors.New("item already exists")$/;"	v	language:Go
+ErrNotFound	internal/repo/watchlist.go	/^	ErrNotFound  = errors.New("item not found")$/;"	v	language:Go
+Evaluate	internal/alert/engine.go	/^func (e *Engine) Evaluate(q Quote) {$/;"	f	language:Go
+FetchHistoryKline	internal/qos/kline.go	/^func (c *QosClient) FetchHistoryKline(code string, kt int, count int) ([]json.RawMessage, error) {$/;"	f	language:Go
+FetchHistoryKlineCached	internal/qos/cache.go	/^func (c *QosClient) FetchHistoryKlineCached(code string, kt int, count int) ([]json.RawMessage, error) {$/;"	f	language:Go
+FetchQuote	internal/qos/kline.go	/^func (c *QosClient) FetchQuote(code string) (*Quote, error) {$/;"	f	language:Go
+FetchQuoteCached	internal/qos/cache.go	/^func (c *QosClient) FetchQuoteCached(code string) (*Quote, error) {$/;"	f	language:Go
+FinancialData	internal/model/financial.go	/^type FinancialData struct {$/;"	t	language:Go
+FromQosQuote	internal/model/quote.go	/^func FromQosQuote(q qos.Quote) Quote {$/;"	f	language:Go
+GetAll	internal/repo/alert.go	/^func (r *AlertRepo) GetAll(userID int) ([]model.AlertRule, error) {$/;"	f	language:Go
+GetAll	internal/repo/holding.go	/^func (r *HoldingRepo) GetAll(userID int) ([]model.Holding, error) {$/;"	f	language:Go
+GetAll	internal/repo/watchlist.go	/^func (r *WatchlistRepo) GetAll(userID int) ([]model.WatchlistItem, error) {$/;"	f	language:Go
+GetBySymbol	internal/repo/alert.go	/^func (r *AlertRepo) GetBySymbol(userID int, symbol string) ([]model.AlertRule, error) {$/;"	f	language:Go
+GetBySymbolAll	internal/repo/alert.go	/^func (r *AlertRepo) GetBySymbolAll(symbol string) ([]model.AlertRule, error) {$/;"	f	language:Go
+GetCode	internal/model/quote.go	/^func (q Quote) GetCode() string  { return q.Code }$/;"	f	language:Go
+GetLogs	internal/repo/alert.go	/^func (r *AlertRepo) GetLogs(limit int) ([]model.AlertLog, error) {$/;"	f	language:Go
+GetPrice	internal/model/quote.go	/^func (q Quote) GetPrice() float64 { return q.Price }$/;"	f	language:Go
+GetYP	internal/model/quote.go	/^func (q Quote) GetYP() float64    { return q.YP }$/;"	f	language:Go
+HoldingHandler	internal/handler/holding.go	/^type HoldingHandler struct {$/;"	t	language:Go
+HoldingRepo	internal/repo/holding.go	/^type HoldingRepo struct {$/;"	t	language:Go
+Hub	internal/ws/hub.go	/^type Hub struct {$/;"	t	language:Go
+IsConnected	internal/qos/client.go	/^func (c *QosClient) IsConnected() bool {$/;"	f	language:Go
+Kline	internal/qos/client.go	/^type Kline struct {$/;"	t	language:Go
+KlineBar	internal/model/quote.go	/^type KlineBar struct {$/;"	t	language:Go
+KlineHandler	internal/handler/kline.go	/^type KlineHandler struct {$/;"	t	language:Go
+KlineItem	internal/model/quote.go	/^type KlineItem struct {$/;"	t	language:Go
+KlineRequest	internal/qos/kline.go	/^type KlineRequest struct {$/;"	t	language:Go
+Load	internal/config/config.go	/^func Load() *Config {$/;"	f	language:Go
+NewAlertHandler	internal/handler/alert.go	/^func NewAlertHandler(r *repo.AlertRepo) *AlertHandler {$/;"	f	language:Go
+NewAlertRepo	internal/repo/alert.go	/^func NewAlertRepo(db *sql.DB) *AlertRepo {$/;"	f	language:Go
+NewClient	internal/qos/client.go	/^func NewClient(wsUrl string) *QosClient {$/;"	f	language:Go
+NewEngine	internal/alert/engine.go	/^func NewEngine(alertRepo *repo.AlertRepo, hub *ws.Hub) *Engine {$/;"	f	language:Go
+NewHoldingHandler	internal/handler/holding.go	/^func NewHoldingHandler(r *repo.HoldingRepo) *HoldingHandler {$/;"	f	language:Go
+NewHoldingRepo	internal/repo/holding.go	/^func NewHoldingRepo(db *sql.DB) *HoldingRepo {$/;"	f	language:Go
+NewHub	internal/ws/hub.go	/^func NewHub() *Hub {$/;"	f	language:Go
+NewKlineHandler	internal/handler/kline.go	/^func NewKlineHandler(qos *qos.QosClient) *KlineHandler {$/;"	f	language:Go
+NewQuoteHandler	internal/handler/quote.go	/^func NewQuoteHandler(qos *qos.QosClient) *QuoteHandler {$/;"	f	language:Go
+NewWatchlistHandler	internal/handler/watchlist.go	/^func NewWatchlistHandler(r *repo.WatchlistRepo, onChanged func()) *WatchlistHandler {$/;"	f	language:Go
+NewWatchlistRepo	internal/repo/watchlist.go	/^func NewWatchlistRepo(db *sql.DB) *WatchlistRepo {$/;"	f	language:Go
+Open	internal/db/sqlite.go	/^func Open(dataDir string) (*sql.DB, error) {$/;"	f	language:Go
+ParamDef	internal/model/config.go	/^type ParamDef struct {$/;"	t	language:Go
+PipelineDefinition	internal/model/config.go	/^type PipelineDefinition struct {$/;"	t	language:Go
+PipelineEdge	internal/model/config.go	/^type PipelineEdge struct {$/;"	t	language:Go
+PipelineNode	internal/model/config.go	/^type PipelineNode struct {$/;"	t	language:Go
+PurgeOldLogs	internal/repo/alert.go	/^func (r *AlertRepo) PurgeOldLogs(keep int) error {$/;"	f	language:Go
+QosClient	internal/qos/client.go	/^type QosClient struct {$/;"	t	language:Go
+Quote	internal/alert/engine.go	/^type Quote interface {$/;"	t	language:Go
+Quote	internal/model/quote.go	/^type Quote struct {$/;"	t	language:Go
+Quote	internal/qos/client.go	/^type Quote struct {$/;"	t	language:Go
+QuoteHandler	internal/handler/quote.go	/^type QuoteHandler struct {$/;"	t	language:Go
+Register	internal/handler/alert.go	/^func (h *AlertHandler) Register(api *gin.RouterGroup) {$/;"	f	language:Go
+Register	internal/handler/holding.go	/^func (h *HoldingHandler) Register(api *gin.RouterGroup) {$/;"	f	language:Go
+Register	internal/handler/kline.go	/^func (h *KlineHandler) Register(api *gin.RouterGroup) {$/;"	f	language:Go
+Register	internal/handler/quote.go	/^func (h *QuoteHandler) Register(api *gin.RouterGroup) {$/;"	f	language:Go
+Register	internal/handler/watchlist.go	/^func (h *WatchlistHandler) Register(api *gin.RouterGroup) {$/;"	f	language:Go
+Remove	internal/repo/alert.go	/^func (r *AlertRepo) Remove(id int) error {$/;"	f	language:Go
+Remove	internal/repo/holding.go	/^func (r *HoldingRepo) Remove(userID int, symbol string) error {$/;"	f	language:Go
+Remove	internal/repo/watchlist.go	/^func (r *WatchlistRepo) Remove(userID int, symbol string) error {$/;"	f	language:Go
+Run	internal/ws/hub.go	/^func (h *Hub) Run() {$/;"	f	language:Go
+Send	internal/qos/client.go	/^func (c *QosClient) Send(data []byte) error {$/;"	f	language:Go
+ServeWS	internal/ws/hub.go	/^func (h *Hub) ServeWS(w http.ResponseWriter, r *http.Request) {$/;"	f	language:Go
+Signal	internal/model/signal.go	/^type Signal struct {$/;"	t	language:Go
+SignalFilter	internal/model/signal.go	/^type SignalFilter struct {$/;"	t	language:Go
+StrategyConfig	internal/model/config.go	/^type StrategyConfig struct {$/;"	t	language:Go
+StrategyMeta	internal/model/config.go	/^type StrategyMeta struct {$/;"	t	language:Go
+Subscribe	internal/qos/client.go	/^func (c *QosClient) Subscribe(codes []string) {$/;"	f	language:Go
+TestAddAndGetAll	internal/repo/watchlist_test.go	/^func TestAddAndGetAll(t *testing.T) {$/;"	f	language:Go
+TestAddDuplicate	internal/repo/watchlist_test.go	/^func TestAddDuplicate(t *testing.T) {$/;"	f	language:Go
+TestAlertCRUD	internal/repo/alert_test.go	/^func TestAlertCRUD(t *testing.T) {$/;"	f	language:Go
+TestAlertLog	internal/repo/alert_test.go	/^func TestAlertLog(t *testing.T) {$/;"	f	language:Go
+TestHoldingCRUD	internal/repo/holding_test.go	/^func TestHoldingCRUD(t *testing.T) {$/;"	f	language:Go
+TestLoadDefaults	internal/config/config_test.go	/^func TestLoadDefaults(t *testing.T) {$/;"	f	language:Go
+TestLoadFromEnv	internal/config/config_test.go	/^func TestLoadFromEnv(t *testing.T) {$/;"	f	language:Go
+TestOpenAndMigrate	internal/db/sqlite_test.go	/^func TestOpenAndMigrate(t *testing.T) {$/;"	f	language:Go
+TestRemove	internal/repo/watchlist_test.go	/^func TestRemove(t *testing.T) {$/;"	f	language:Go
+TestRemoveNotFound	internal/repo/watchlist_test.go	/^func TestRemoveNotFound(t *testing.T) {$/;"	f	language:Go
+Update	internal/repo/alert.go	/^func (r *AlertRepo) Update(id int, fn func(*model.AlertRule)) error {$/;"	f	language:Go
+Update	internal/repo/holding.go	/^func (r *HoldingRepo) Update(userID int, symbol string, fn func(*model.Holding)) error {$/;"	f	language:Go
+WatchlistHandler	internal/handler/watchlist.go	/^type WatchlistHandler struct {$/;"	t	language:Go
+WatchlistRepo	internal/repo/watchlist.go	/^type WatchlistRepo struct {$/;"	t	language:Go
+above	web/js/alerts.js	/^    const typeLabels = { above: '涨破', below: '跌破', change_pct: '涨跌幅达 %' };$/;"	p	language:JavaScript	class:const
+add	internal/handler/alert.go	/^func (h *AlertHandler) add(c *gin.Context) {$/;"	f	language:Go
+add	internal/handler/holding.go	/^func (h *HoldingHandler) add(c *gin.Context) {$/;"	f	language:Go
+add	internal/handler/watchlist.go	/^func (h *WatchlistHandler) add(c *gin.Context) {$/;"	f	language:Go
+alert	internal/alert/engine.go	/^package alert$/;"	p	language:Go
+batch	internal/handler/quote.go	/^func (h *QuoteHandler) batch(c *gin.Context) {$/;"	f	language:Go
+below	web/js/alerts.js	/^    const typeLabels = { above: '涨破', below: '跌破', change_pct: '涨跌幅达 %' };$/;"	p	language:JavaScript	class:const
+cacheTTL	internal/qos/cache.go	/^func cacheTTL(kt int) time.Duration {$/;"	f	language:Go
+calcChangePct	web/js/utils.js	/^function calcChangePct(price, yp) {$/;"	f	language:JavaScript
+calcEMA	web/js/indicators.js	/^function calcEMA(bars, period) {$/;"	f	language:JavaScript
+calcMA	web/js/indicators.js	/^function calcMA(bars, period) {$/;"	f	language:JavaScript
+calcMACD	web/js/indicators.js	/^function calcMACD(bars, fast = 12, slow = 26, signal = 9) {$/;"	f	language:JavaScript
+calcRSI	web/js/indicators.js	/^function calcRSI(bars, period = 14) {$/;"	f	language:JavaScript
+changeDir	web/js/utils.js	/^function changeDir(price, yp) {$/;"	f	language:JavaScript
+change_pct	web/js/alerts.js	/^    const typeLabels = { above: '涨破', below: '跌破', change_pct: '涨跌幅达 %' };$/;"	p	language:JavaScript	class:const
+config	internal/config/config.go	/^package config$/;"	p	language:Go
+config	internal/config/config_test.go	/^package config$/;"	p	language:Go
+db	internal/db/sqlite.go	/^package db$/;"	p	language:Go
+db	internal/db/sqlite_test.go	/^package db$/;"	p	language:Go
+detectBearishDivergence	web/js/indicators.js	/^function detectBearishDivergence(bars, indicatorData) {$/;"	f	language:JavaScript
+detectBullishDivergence	web/js/indicators.js	/^function detectBullishDivergence(bars, indicatorData) {$/;"	f	language:JavaScript
+detectVolumeDeathCross	web/js/indicators.js	/^function detectVolumeDeathCross(bars) {$/;"	f	language:JavaScript
+detectVolumeGoldenCross	web/js/indicators.js	/^function detectVolumeGoldenCross(bars) {$/;"	f	language:JavaScript
+escapeHtml	web/js/utils.js	/^function escapeHtml(text) {$/;"	f	language:JavaScript
+evaluateBuySignals	web/js/indicators.js	/^function evaluateBuySignals(bars, maData, rsiData, macdData) {$/;"	f	language:JavaScript
+evaluateSignals	web/js/indicators.js	/^function evaluateSignals(bars, maData, rsiData, macdData) {$/;"	f	language:JavaScript
+fetchKlineWithRetry	internal/qos/cache.go	/^func (c *QosClient) fetchKlineWithRetry(code string, kt, count int) ([]json.RawMessage, error) {$/;"	f	language:Go
+fetchQuoteWithRetry	internal/qos/cache.go	/^func (c *QosClient) fetchQuoteWithRetry(code string) (*Quote, error) {$/;"	f	language:Go
+formatChange	web/js/utils.js	/^function formatChange(price, yp) {$/;"	f	language:JavaScript
+formatPrice	web/js/utils.js	/^function formatPrice(price) {$/;"	f	language:JavaScript
+formatTime	web/js/utils.js	/^function formatTime(ts) {$/;"	f	language:JavaScript
+formatTurnover	web/js/utils.js	/^function formatTurnover(v) {$/;"	f	language:JavaScript
+formatVolume	web/js/utils.js	/^function formatVolume(v) {$/;"	f	language:JavaScript
+getAll	internal/handler/alert.go	/^func (h *AlertHandler) getAll(c *gin.Context) {$/;"	f	language:Go
+getAll	internal/handler/holding.go	/^func (h *HoldingHandler) getAll(c *gin.Context) {$/;"	f	language:Go
+getAll	internal/handler/watchlist.go	/^func (h *WatchlistHandler) getAll(c *gin.Context) {$/;"	f	language:Go
+getKline	internal/handler/kline.go	/^func (h *KlineHandler) getKline(c *gin.Context) {$/;"	f	language:Go
+handler	internal/handler/alert.go	/^package handler$/;"	p	language:Go
+handler	internal/handler/holding.go	/^package handler$/;"	p	language:Go
+handler	internal/handler/kline.go	/^package handler$/;"	p	language:Go
+handler	internal/handler/quote.go	/^package handler$/;"	p	language:Go
+handler	internal/handler/watchlist.go	/^package handler$/;"	p	language:Go
+hideModal	web/js/app.js	/^function hideModal(id) {$/;"	f	language:JavaScript
+isConstraintErr	internal/repo/alert.go	/^func isConstraintErr(err error, sqliteErr *sqlite3.Error) bool {$/;"	f	language:Go
+isRetryable	internal/qos/cache.go	/^func isRetryable(err error) bool {$/;"	f	language:Go
+joinCodes	internal/qos/client.go	/^func joinCodes(codes []string) string {$/;"	f	language:Go
+key	web/js/indicators.js	/^  let s1 = { key: 'ma_cross_dead', name: 'MA5死叉MA20', triggered: false, value: null, status: 'ok', weight: W.ma_cross };$/;"	p	language:JavaScript	class:let
+key	web/js/indicators.js	/^  let s1 = { key: 'ma_cross_golden', name: 'MA5金叉MA20', triggered: false, value: null, status: 'ok', weight: W.ma_cross_golden };$/;"	p	language:JavaScript	class:let
+key	web/js/indicators.js	/^  let s10 = { key: 'bull_alignment', name: '多头均线排列', triggered: false, value: null, status: 'ok', weight: W.bull_alignment };$/;"	p	language:JavaScript	class:let
+key	web/js/indicators.js	/^  let s2 = { key: 'price_above_ma20', name: '收盘价高于MA20', triggered: false, value: null, status: 'ok', weight: W.price_ma20 };$/;"	p	language:JavaScript	class:let
+key	web/js/indicators.js	/^  let s2 = { key: 'price_below_ma20', name: '收盘价低于MA20', triggered: false, value: null, status: 'ok', weight: W.price_ma20 };$/;"	p	language:JavaScript	class:let
+key	web/js/indicators.js	/^  let s3 = { key: 'price_above_ma60', name: '收盘价高于MA60', triggered: false, value: null, status: 'ok', weight: W.price_ma60 };$/;"	p	language:JavaScript	class:let
+key	web/js/indicators.js	/^  let s3 = { key: 'price_below_ma60', name: '收盘价低于MA60', triggered: false, value: null, status: 'ok', weight: W.price_ma60 };$/;"	p	language:JavaScript	class:let
+key	web/js/indicators.js	/^  let s4 = { key: 'rsi_overbought', name: 'RSI超买', triggered: false, value: null, status: 'ok', weight: W.rsi_overbought };$/;"	p	language:JavaScript	class:let
+key	web/js/indicators.js	/^  let s4 = { key: 'rsi_oversold', name: 'RSI超卖', triggered: false, value: null, status: 'ok', weight: W.rsi_oversold };$/;"	p	language:JavaScript	class:let
+key	web/js/indicators.js	/^  let s5 = { key: 'rsi_bullish_divergence', name: 'RSI底背离', triggered: false, value: null, status: 'ok', weight: W.rsi_diverge };$/;"	p	language:JavaScript	class:let
+key	web/js/indicators.js	/^  let s5 = { key: 'rsi_divergence', name: 'RSI顶背离', triggered: false, value: null, status: 'ok', weight: W.rsi_diverge };$/;"	p	language:JavaScript	class:let
+key	web/js/indicators.js	/^  let s6 = { key: 'macd_cross_golden', name: 'MACD金叉', triggered: false, value: null, status: 'ok', weight: W.macd_cross_golden };$/;"	p	language:JavaScript	class:let
+key	web/js/indicators.js	/^  let s6 = { key: 'macd_dead_cross', name: 'MACD死叉', triggered: false, value: null, status: 'ok', weight: W.macd_cross };$/;"	p	language:JavaScript	class:let
+key	web/js/indicators.js	/^  let s7 = { key: 'macd_bullish_divergence', name: 'MACD底背离', triggered: false, value: null, status: 'ok', weight: W.macd_diverge };$/;"	p	language:JavaScript	class:let
+key	web/js/indicators.js	/^  let s7 = { key: 'macd_divergence', name: 'MACD顶背离', triggered: false, value: null, status: 'ok', weight: W.macd_diverge };$/;"	p	language:JavaScript	class:let
+key	web/js/indicators.js	/^  let s8 = { key: 'volume_death_cross', name: '成交量死叉（下跌放量）', triggered: false, value: null, status: 'ok', weight: W.volume_death };$/;"	p	language:JavaScript	class:let
+key	web/js/indicators.js	/^  let s8 = { key: 'volume_golden_cross', name: '成交量金叉（上涨放量）', triggered: false, value: null, status: 'ok', weight: W.volume_golden };$/;"	p	language:JavaScript	class:let
+key	web/js/indicators.js	/^  let s9 = { key: 'vol_breakout', name: '放量突破', triggered: false, value: null, status: 'ok', weight: W.vol_breakout };$/;"	p	language:JavaScript	class:let
+klineCache	internal/qos/cache.go	/^	klineCache   = map[string]*klineCacheEntry{}$/;"	v	language:Go
+klineCacheEntry	internal/qos/cache.go	/^type klineCacheEntry struct {$/;"	t	language:Go
+klineCacheKey	internal/qos/cache.go	/^func klineCacheKey(code string, kt, count int) string {$/;"	f	language:Go
+klineCacheMu	internal/qos/cache.go	/^	klineCacheMu sync.RWMutex$/;"	v	language:Go
+klineMerge	internal/qos/cache.go	/^	klineMerge   = map[string]*mergeEntry{}$/;"	v	language:Go
+klineMergeMu	internal/qos/cache.go	/^	klineMergeMu sync.Mutex$/;"	v	language:Go
+ktMap	internal/handler/kline.go	/^var ktMap = map[string]int{$/;"	v	language:Go
+ma_cross	web/js/indicators.js	/^  const W = { ma_cross: 2.0, price_ma20: 1.0, price_ma60: 0.5, rsi_overbought: 1.0, rsi_diverge: 2.5, macd_cross: 2.0, macd_diverge: 2.5, volume_death: 1.5 };$/;"	p	language:JavaScript	class:const
+ma_cross_golden	web/js/indicators.js	/^    ma_cross_golden: 2.0, price_ma20: 1.0, price_ma60: 0.5,$/;"	p	language:JavaScript	class:const
+main	cmd/migrate/main.go	/^func main() {$/;"	f	language:Go
+main	cmd/migrate/main.go	/^package main$/;"	p	language:Go
+main	cmd/server/main.go	/^func main() {$/;"	f	language:Go
+main	cmd/server/main.go	/^package main$/;"	p	language:Go
+maxMessageSize	internal/ws/client.go	/^	maxMessageSize = 4096$/;"	c	language:Go
+mergeEntry	internal/qos/cache.go	/^type mergeEntry struct {$/;"	t	language:Go
+mergeResult	internal/qos/cache.go	/^type mergeResult struct {$/;"	t	language:Go
+migrateAlerts	cmd/migrate/main.go	/^func migrateAlerts(database *sql.DB) {$/;"	f	language:Go
+migrateHoldings	cmd/migrate/main.go	/^func migrateHoldings(database *sql.DB) {$/;"	f	language:Go
+migrateUserIDColumn	cmd/migrate/main.go	/^func migrateUserIDColumn(database *sql.DB) {$/;"	f	language:Go
+migrateWatchlist	cmd/migrate/main.go	/^func migrateWatchlist(database *sql.DB) {$/;"	f	language:Go
+model	internal/model/config.go	/^package model$/;"	p	language:Go
+model	internal/model/financial.go	/^package model$/;"	p	language:Go
+model	internal/model/quote.go	/^package model$/;"	p	language:Go
+model	internal/model/signal.go	/^package model$/;"	p	language:Go
+name	web/js/indicators.js	/^  let s1 = { key: 'ma_cross_dead', name: 'MA5死叉MA20', triggered: false, value: null, status: 'ok', weight: W.ma_cross };$/;"	p	language:JavaScript	class:let
+name	web/js/indicators.js	/^  let s1 = { key: 'ma_cross_golden', name: 'MA5金叉MA20', triggered: false, value: null, status: 'ok', weight: W.ma_cross_golden };$/;"	p	language:JavaScript	class:let
+name	web/js/indicators.js	/^  let s10 = { key: 'bull_alignment', name: '多头均线排列', triggered: false, value: null, status: 'ok', weight: W.bull_alignment };$/;"	p	language:JavaScript	class:let
+name	web/js/indicators.js	/^  let s2 = { key: 'price_above_ma20', name: '收盘价高于MA20', triggered: false, value: null, status: 'ok', weight: W.price_ma20 };$/;"	p	language:JavaScript	class:let
+name	web/js/indicators.js	/^  let s2 = { key: 'price_below_ma20', name: '收盘价低于MA20', triggered: false, value: null, status: 'ok', weight: W.price_ma20 };$/;"	p	language:JavaScript	class:let
+name	web/js/indicators.js	/^  let s3 = { key: 'price_above_ma60', name: '收盘价高于MA60', triggered: false, value: null, status: 'ok', weight: W.price_ma60 };$/;"	p	language:JavaScript	class:let
+name	web/js/indicators.js	/^  let s3 = { key: 'price_below_ma60', name: '收盘价低于MA60', triggered: false, value: null, status: 'ok', weight: W.price_ma60 };$/;"	p	language:JavaScript	class:let
+name	web/js/indicators.js	/^  let s4 = { key: 'rsi_overbought', name: 'RSI超买', triggered: false, value: null, status: 'ok', weight: W.rsi_overbought };$/;"	p	language:JavaScript	class:let
+name	web/js/indicators.js	/^  let s4 = { key: 'rsi_oversold', name: 'RSI超卖', triggered: false, value: null, status: 'ok', weight: W.rsi_oversold };$/;"	p	language:JavaScript	class:let
+name	web/js/indicators.js	/^  let s5 = { key: 'rsi_bullish_divergence', name: 'RSI底背离', triggered: false, value: null, status: 'ok', weight: W.rsi_diverge };$/;"	p	language:JavaScript	class:let
+name	web/js/indicators.js	/^  let s5 = { key: 'rsi_divergence', name: 'RSI顶背离', triggered: false, value: null, status: 'ok', weight: W.rsi_diverge };$/;"	p	language:JavaScript	class:let
+name	web/js/indicators.js	/^  let s6 = { key: 'macd_cross_golden', name: 'MACD金叉', triggered: false, value: null, status: 'ok', weight: W.macd_cross_golden };$/;"	p	language:JavaScript	class:let
+name	web/js/indicators.js	/^  let s6 = { key: 'macd_dead_cross', name: 'MACD死叉', triggered: false, value: null, status: 'ok', weight: W.macd_cross };$/;"	p	language:JavaScript	class:let
+name	web/js/indicators.js	/^  let s7 = { key: 'macd_bullish_divergence', name: 'MACD底背离', triggered: false, value: null, status: 'ok', weight: W.macd_diverge };$/;"	p	language:JavaScript	class:let
+name	web/js/indicators.js	/^  let s7 = { key: 'macd_divergence', name: 'MACD顶背离', triggered: false, value: null, status: 'ok', weight: W.macd_diverge };$/;"	p	language:JavaScript	class:let
+name	web/js/indicators.js	/^  let s8 = { key: 'volume_death_cross', name: '成交量死叉（下跌放量）', triggered: false, value: null, status: 'ok', weight: W.volume_death };$/;"	p	language:JavaScript	class:let
+name	web/js/indicators.js	/^  let s8 = { key: 'volume_golden_cross', name: '成交量金叉（上涨放量）', triggered: false, value: null, status: 'ok', weight: W.volume_golden };$/;"	p	language:JavaScript	class:let
+name	web/js/indicators.js	/^  let s9 = { key: 'vol_breakout', name: '放量突破', triggered: false, value: null, status: 'ok', weight: W.vol_breakout };$/;"	p	language:JavaScript	class:let
+nowISO	internal/repo/watchlist_test.go	/^func nowISO() string {$/;"	f	language:Go
+parseFloat	internal/qos/client.go	/^func parseFloat(s string) float64 {$/;"	f	language:Go
+pingPeriod	internal/ws/client.go	/^	pingPeriod     = (pongWait * 9) \/ 10$/;"	c	language:Go
+pongWait	internal/ws/client.go	/^	pongWait       = 60 * time.Second$/;"	c	language:Go
+qos	internal/qos/cache.go	/^package qos$/;"	p	language:Go
+qos	internal/qos/client.go	/^package qos$/;"	p	language:Go
+qos	internal/qos/kline.go	/^package qos$/;"	p	language:Go
+quoteCache	internal/qos/cache.go	/^	quoteCache   = map[string]*quoteCacheEntry{}$/;"	v	language:Go
+quoteCacheEntry	internal/qos/cache.go	/^type quoteCacheEntry struct {$/;"	t	language:Go
+quoteCacheMu	internal/qos/cache.go	/^	quoteCacheMu sync.RWMutex$/;"	v	language:Go
+quoteMerge	internal/qos/cache.go	/^	quoteMerge   = map[string]*mergeEntry{}$/;"	v	language:Go
+quoteMergeMu	internal/qos/cache.go	/^	quoteMergeMu sync.Mutex$/;"	v	language:Go
+rawResponse	internal/qos/client.go	/^type rawResponse struct {$/;"	t	language:Go
+readJSON	cmd/migrate/main.go	/^func readJSON(name string) []byte {$/;"	f	language:Go
+readLoop	internal/qos/client.go	/^func (c *QosClient) readLoop(conn *websocket.Conn) {$/;"	f	language:Go
+readPump	internal/ws/client.go	/^func (c *Client) readPump() {$/;"	f	language:Go
+rejectPending	internal/qos/client.go	/^func (c *QosClient) rejectPending() {$/;"	f	language:Go
+remove	internal/handler/alert.go	/^func (h *AlertHandler) remove(c *gin.Context) {$/;"	f	language:Go
+remove	internal/handler/holding.go	/^func (h *HoldingHandler) remove(c *gin.Context) {$/;"	f	language:Go
+remove	internal/handler/watchlist.go	/^func (h *WatchlistHandler) remove(c *gin.Context) {$/;"	f	language:Go
+repo	internal/repo/alert.go	/^package repo$/;"	p	language:Go
+repo	internal/repo/alert_test.go	/^package repo$/;"	p	language:Go
+repo	internal/repo/holding.go	/^package repo$/;"	p	language:Go
+repo	internal/repo/holding_test.go	/^package repo$/;"	p	language:Go
+repo	internal/repo/watchlist.go	/^package repo$/;"	p	language:Go
+repo	internal/repo/watchlist_test.go	/^package repo$/;"	p	language:Go
+resolve	internal/qos/cache.go	/^func (m *mergeEntry) resolve(r mergeResult) {$/;"	f	language:Go
+schema	internal/db/sqlite.go	/^const schema = `$/;"	c	language:Go
+send	internal/qos/client.go	/^func (c *QosClient) send(data []byte) error {$/;"	f	language:Go
+sendJSON	internal/qos/client.go	/^func (c *QosClient) sendJSON(v interface{}) error {$/;"	f	language:Go
+sendSnapshot	internal/ws/hub.go	/^func (h *Hub) sendSnapshot(client *Client) {$/;"	f	language:Go
+setupAlertRepo	internal/repo/alert_test.go	/^func setupAlertRepo(t *testing.T) *AlertRepo {$/;"	f	language:Go
+setupHoldingRepo	internal/repo/holding_test.go	/^func setupHoldingRepo(t *testing.T) *HoldingRepo {$/;"	f	language:Go
+setupWatchlistRepo	internal/repo/watchlist_test.go	/^func setupWatchlistRepo(t *testing.T) *WatchlistRepo {$/;"	f	language:Go
+shortCode	web/js/utils.js	/^function shortCode(code) {$/;"	f	language:JavaScript
+showModal	web/js/app.js	/^function showModal(id) {$/;"	f	language:JavaScript
+showToast	web/js/app.js	/^function showToast(message, type = '') {$/;"	f	language:JavaScript
+single	internal/handler/quote.go	/^func (h *QuoteHandler) single(c *gin.Context) {$/;"	f	language:Go
+status	web/js/indicators.js	/^  let s1 = { key: 'ma_cross_dead', name: 'MA5死叉MA20', triggered: false, value: null, status: 'ok', weight: W.ma_cross };$/;"	p	language:JavaScript	class:let
+status	web/js/indicators.js	/^  let s1 = { key: 'ma_cross_golden', name: 'MA5金叉MA20', triggered: false, value: null, status: 'ok', weight: W.ma_cross_golden };$/;"	p	language:JavaScript	class:let
+status	web/js/indicators.js	/^  let s10 = { key: 'bull_alignment', name: '多头均线排列', triggered: false, value: null, status: 'ok', weight: W.bull_alignment };$/;"	p	language:JavaScript	class:let
+status	web/js/indicators.js	/^  let s2 = { key: 'price_above_ma20', name: '收盘价高于MA20', triggered: false, value: null, status: 'ok', weight: W.price_ma20 };$/;"	p	language:JavaScript	class:let
+status	web/js/indicators.js	/^  let s2 = { key: 'price_below_ma20', name: '收盘价低于MA20', triggered: false, value: null, status: 'ok', weight: W.price_ma20 };$/;"	p	language:JavaScript	class:let
+status	web/js/indicators.js	/^  let s3 = { key: 'price_above_ma60', name: '收盘价高于MA60', triggered: false, value: null, status: 'ok', weight: W.price_ma60 };$/;"	p	language:JavaScript	class:let
+status	web/js/indicators.js	/^  let s3 = { key: 'price_below_ma60', name: '收盘价低于MA60', triggered: false, value: null, status: 'ok', weight: W.price_ma60 };$/;"	p	language:JavaScript	class:let
+status	web/js/indicators.js	/^  let s4 = { key: 'rsi_overbought', name: 'RSI超买', triggered: false, value: null, status: 'ok', weight: W.rsi_overbought };$/;"	p	language:JavaScript	class:let
+status	web/js/indicators.js	/^  let s4 = { key: 'rsi_oversold', name: 'RSI超卖', triggered: false, value: null, status: 'ok', weight: W.rsi_oversold };$/;"	p	language:JavaScript	class:let
+status	web/js/indicators.js	/^  let s5 = { key: 'rsi_bullish_divergence', name: 'RSI底背离', triggered: false, value: null, status: 'ok', weight: W.rsi_diverge };$/;"	p	language:JavaScript	class:let
+status	web/js/indicators.js	/^  let s5 = { key: 'rsi_divergence', name: 'RSI顶背离', triggered: false, value: null, status: 'ok', weight: W.rsi_diverge };$/;"	p	language:JavaScript	class:let
+status	web/js/indicators.js	/^  let s6 = { key: 'macd_cross_golden', name: 'MACD金叉', triggered: false, value: null, status: 'ok', weight: W.macd_cross_golden };$/;"	p	language:JavaScript	class:let
+status	web/js/indicators.js	/^  let s6 = { key: 'macd_dead_cross', name: 'MACD死叉', triggered: false, value: null, status: 'ok', weight: W.macd_cross };$/;"	p	language:JavaScript	class:let
+status	web/js/indicators.js	/^  let s7 = { key: 'macd_bullish_divergence', name: 'MACD底背离', triggered: false, value: null, status: 'ok', weight: W.macd_diverge };$/;"	p	language:JavaScript	class:let
+status	web/js/indicators.js	/^  let s7 = { key: 'macd_divergence', name: 'MACD顶背离', triggered: false, value: null, status: 'ok', weight: W.macd_diverge };$/;"	p	language:JavaScript	class:let
+status	web/js/indicators.js	/^  let s8 = { key: 'volume_death_cross', name: '成交量死叉（下跌放量）', triggered: false, value: null, status: 'ok', weight: W.volume_death };$/;"	p	language:JavaScript	class:let
+status	web/js/indicators.js	/^  let s8 = { key: 'volume_golden_cross', name: '成交量金叉（上涨放量）', triggered: false, value: null, status: 'ok', weight: W.volume_golden };$/;"	p	language:JavaScript	class:let
+status	web/js/indicators.js	/^  let s9 = { key: 'vol_breakout', name: '放量突破', triggered: false, value: null, status: 'ok', weight: W.vol_breakout };$/;"	p	language:JavaScript	class:let
+symbolRegex	internal/handler/quote.go	/^var symbolRegex = regexp.MustCompile(`^(HK|SH|SZ|US):[A-Z0-9]{1,10}$`)$/;"	v	language:Go
+triggered	web/js/indicators.js	/^  let s1 = { key: 'ma_cross_dead', name: 'MA5死叉MA20', triggered: false, value: null, status: 'ok', weight: W.ma_cross };$/;"	p	language:JavaScript	class:let
+triggered	web/js/indicators.js	/^  let s1 = { key: 'ma_cross_golden', name: 'MA5金叉MA20', triggered: false, value: null, status: 'ok', weight: W.ma_cross_golden };$/;"	p	language:JavaScript	class:let
+triggered	web/js/indicators.js	/^  let s10 = { key: 'bull_alignment', name: '多头均线排列', triggered: false, value: null, status: 'ok', weight: W.bull_alignment };$/;"	p	language:JavaScript	class:let
+triggered	web/js/indicators.js	/^  let s2 = { key: 'price_above_ma20', name: '收盘价高于MA20', triggered: false, value: null, status: 'ok', weight: W.price_ma20 };$/;"	p	language:JavaScript	class:let
+triggered	web/js/indicators.js	/^  let s2 = { key: 'price_below_ma20', name: '收盘价低于MA20', triggered: false, value: null, status: 'ok', weight: W.price_ma20 };$/;"	p	language:JavaScript	class:let
+triggered	web/js/indicators.js	/^  let s3 = { key: 'price_above_ma60', name: '收盘价高于MA60', triggered: false, value: null, status: 'ok', weight: W.price_ma60 };$/;"	p	language:JavaScript	class:let
+triggered	web/js/indicators.js	/^  let s3 = { key: 'price_below_ma60', name: '收盘价低于MA60', triggered: false, value: null, status: 'ok', weight: W.price_ma60 };$/;"	p	language:JavaScript	class:let
+triggered	web/js/indicators.js	/^  let s4 = { key: 'rsi_overbought', name: 'RSI超买', triggered: false, value: null, status: 'ok', weight: W.rsi_overbought };$/;"	p	language:JavaScript	class:let
+triggered	web/js/indicators.js	/^  let s4 = { key: 'rsi_oversold', name: 'RSI超卖', triggered: false, value: null, status: 'ok', weight: W.rsi_oversold };$/;"	p	language:JavaScript	class:let
+triggered	web/js/indicators.js	/^  let s5 = { key: 'rsi_bullish_divergence', name: 'RSI底背离', triggered: false, value: null, status: 'ok', weight: W.rsi_diverge };$/;"	p	language:JavaScript	class:let
+triggered	web/js/indicators.js	/^  let s5 = { key: 'rsi_divergence', name: 'RSI顶背离', triggered: false, value: null, status: 'ok', weight: W.rsi_diverge };$/;"	p	language:JavaScript	class:let
+triggered	web/js/indicators.js	/^  let s6 = { key: 'macd_cross_golden', name: 'MACD金叉', triggered: false, value: null, status: 'ok', weight: W.macd_cross_golden };$/;"	p	language:JavaScript	class:let
+triggered	web/js/indicators.js	/^  let s6 = { key: 'macd_dead_cross', name: 'MACD死叉', triggered: false, value: null, status: 'ok', weight: W.macd_cross };$/;"	p	language:JavaScript	class:let
+triggered	web/js/indicators.js	/^  let s7 = { key: 'macd_bullish_divergence', name: 'MACD底背离', triggered: false, value: null, status: 'ok', weight: W.macd_diverge };$/;"	p	language:JavaScript	class:let
+triggered	web/js/indicators.js	/^  let s7 = { key: 'macd_divergence', name: 'MACD顶背离', triggered: false, value: null, status: 'ok', weight: W.macd_diverge };$/;"	p	language:JavaScript	class:let
+triggered	web/js/indicators.js	/^  let s8 = { key: 'volume_death_cross', name: '成交量死叉（下跌放量）', triggered: false, value: null, status: 'ok', weight: W.volume_death };$/;"	p	language:JavaScript	class:let
+triggered	web/js/indicators.js	/^  let s8 = { key: 'volume_golden_cross', name: '成交量金叉（上涨放量）', triggered: false, value: null, status: 'ok', weight: W.volume_golden };$/;"	p	language:JavaScript	class:let
+triggered	web/js/indicators.js	/^  let s9 = { key: 'vol_breakout', name: '放量突破', triggered: false, value: null, status: 'ok', weight: W.vol_breakout };$/;"	p	language:JavaScript	class:let
+update	internal/handler/alert.go	/^func (h *AlertHandler) update(c *gin.Context) {$/;"	f	language:Go
+update	internal/handler/holding.go	/^func (h *HoldingHandler) update(c *gin.Context) {$/;"	f	language:Go
+upgrader	internal/ws/hub.go	/^var upgrader = websocket.Upgrader{$/;"	v	language:Go
+value	web/js/indicators.js	/^  let s1 = { key: 'ma_cross_dead', name: 'MA5死叉MA20', triggered: false, value: null, status: 'ok', weight: W.ma_cross };$/;"	p	language:JavaScript	class:let
+value	web/js/indicators.js	/^  let s1 = { key: 'ma_cross_golden', name: 'MA5金叉MA20', triggered: false, value: null, status: 'ok', weight: W.ma_cross_golden };$/;"	p	language:JavaScript	class:let
+value	web/js/indicators.js	/^  let s10 = { key: 'bull_alignment', name: '多头均线排列', triggered: false, value: null, status: 'ok', weight: W.bull_alignment };$/;"	p	language:JavaScript	class:let
+value	web/js/indicators.js	/^  let s2 = { key: 'price_above_ma20', name: '收盘价高于MA20', triggered: false, value: null, status: 'ok', weight: W.price_ma20 };$/;"	p	language:JavaScript	class:let
+value	web/js/indicators.js	/^  let s2 = { key: 'price_below_ma20', name: '收盘价低于MA20', triggered: false, value: null, status: 'ok', weight: W.price_ma20 };$/;"	p	language:JavaScript	class:let
+value	web/js/indicators.js	/^  let s3 = { key: 'price_above_ma60', name: '收盘价高于MA60', triggered: false, value: null, status: 'ok', weight: W.price_ma60 };$/;"	p	language:JavaScript	class:let
+value	web/js/indicators.js	/^  let s3 = { key: 'price_below_ma60', name: '收盘价低于MA60', triggered: false, value: null, status: 'ok', weight: W.price_ma60 };$/;"	p	language:JavaScript	class:let
+value	web/js/indicators.js	/^  let s4 = { key: 'rsi_overbought', name: 'RSI超买', triggered: false, value: null, status: 'ok', weight: W.rsi_overbought };$/;"	p	language:JavaScript	class:let
+value	web/js/indicators.js	/^  let s4 = { key: 'rsi_oversold', name: 'RSI超卖', triggered: false, value: null, status: 'ok', weight: W.rsi_oversold };$/;"	p	language:JavaScript	class:let
+value	web/js/indicators.js	/^  let s5 = { key: 'rsi_bullish_divergence', name: 'RSI底背离', triggered: false, value: null, status: 'ok', weight: W.rsi_diverge };$/;"	p	language:JavaScript	class:let
+value	web/js/indicators.js	/^  let s5 = { key: 'rsi_divergence', name: 'RSI顶背离', triggered: false, value: null, status: 'ok', weight: W.rsi_diverge };$/;"	p	language:JavaScript	class:let
+value	web/js/indicators.js	/^  let s6 = { key: 'macd_cross_golden', name: 'MACD金叉', triggered: false, value: null, status: 'ok', weight: W.macd_cross_golden };$/;"	p	language:JavaScript	class:let
+value	web/js/indicators.js	/^  let s6 = { key: 'macd_dead_cross', name: 'MACD死叉', triggered: false, value: null, status: 'ok', weight: W.macd_cross };$/;"	p	language:JavaScript	class:let
+value	web/js/indicators.js	/^  let s7 = { key: 'macd_bullish_divergence', name: 'MACD底背离', triggered: false, value: null, status: 'ok', weight: W.macd_diverge };$/;"	p	language:JavaScript	class:let
+value	web/js/indicators.js	/^  let s7 = { key: 'macd_divergence', name: 'MACD顶背离', triggered: false, value: null, status: 'ok', weight: W.macd_diverge };$/;"	p	language:JavaScript	class:let
+value	web/js/indicators.js	/^  let s8 = { key: 'volume_death_cross', name: '成交量死叉（下跌放量）', triggered: false, value: null, status: 'ok', weight: W.volume_death };$/;"	p	language:JavaScript	class:let
+value	web/js/indicators.js	/^  let s8 = { key: 'volume_golden_cross', name: '成交量金叉（上涨放量）', triggered: false, value: null, status: 'ok', weight: W.volume_golden };$/;"	p	language:JavaScript	class:let
+value	web/js/indicators.js	/^  let s9 = { key: 'vol_breakout', name: '放量突破', triggered: false, value: null, status: 'ok', weight: W.vol_breakout };$/;"	p	language:JavaScript	class:let
+weight	web/js/indicators.js	/^  let s1 = { key: 'ma_cross_dead', name: 'MA5死叉MA20', triggered: false, value: null, status: 'ok', weight: W.ma_cross };$/;"	p	language:JavaScript	class:let
+weight	web/js/indicators.js	/^  let s1 = { key: 'ma_cross_golden', name: 'MA5金叉MA20', triggered: false, value: null, status: 'ok', weight: W.ma_cross_golden };$/;"	p	language:JavaScript	class:let
+weight	web/js/indicators.js	/^  let s10 = { key: 'bull_alignment', name: '多头均线排列', triggered: false, value: null, status: 'ok', weight: W.bull_alignment };$/;"	p	language:JavaScript	class:let
+weight	web/js/indicators.js	/^  let s2 = { key: 'price_above_ma20', name: '收盘价高于MA20', triggered: false, value: null, status: 'ok', weight: W.price_ma20 };$/;"	p	language:JavaScript	class:let
+weight	web/js/indicators.js	/^  let s2 = { key: 'price_below_ma20', name: '收盘价低于MA20', triggered: false, value: null, status: 'ok', weight: W.price_ma20 };$/;"	p	language:JavaScript	class:let
+weight	web/js/indicators.js	/^  let s3 = { key: 'price_above_ma60', name: '收盘价高于MA60', triggered: false, value: null, status: 'ok', weight: W.price_ma60 };$/;"	p	language:JavaScript	class:let
+weight	web/js/indicators.js	/^  let s3 = { key: 'price_below_ma60', name: '收盘价低于MA60', triggered: false, value: null, status: 'ok', weight: W.price_ma60 };$/;"	p	language:JavaScript	class:let
+weight	web/js/indicators.js	/^  let s4 = { key: 'rsi_overbought', name: 'RSI超买', triggered: false, value: null, status: 'ok', weight: W.rsi_overbought };$/;"	p	language:JavaScript	class:let
+weight	web/js/indicators.js	/^  let s4 = { key: 'rsi_oversold', name: 'RSI超卖', triggered: false, value: null, status: 'ok', weight: W.rsi_oversold };$/;"	p	language:JavaScript	class:let
+weight	web/js/indicators.js	/^  let s5 = { key: 'rsi_bullish_divergence', name: 'RSI底背离', triggered: false, value: null, status: 'ok', weight: W.rsi_diverge };$/;"	p	language:JavaScript	class:let
+weight	web/js/indicators.js	/^  let s5 = { key: 'rsi_divergence', name: 'RSI顶背离', triggered: false, value: null, status: 'ok', weight: W.rsi_diverge };$/;"	p	language:JavaScript	class:let
+weight	web/js/indicators.js	/^  let s6 = { key: 'macd_cross_golden', name: 'MACD金叉', triggered: false, value: null, status: 'ok', weight: W.macd_cross_golden };$/;"	p	language:JavaScript	class:let
+weight	web/js/indicators.js	/^  let s6 = { key: 'macd_dead_cross', name: 'MACD死叉', triggered: false, value: null, status: 'ok', weight: W.macd_cross };$/;"	p	language:JavaScript	class:let
+weight	web/js/indicators.js	/^  let s7 = { key: 'macd_bullish_divergence', name: 'MACD底背离', triggered: false, value: null, status: 'ok', weight: W.macd_diverge };$/;"	p	language:JavaScript	class:let
+weight	web/js/indicators.js	/^  let s7 = { key: 'macd_divergence', name: 'MACD顶背离', triggered: false, value: null, status: 'ok', weight: W.macd_diverge };$/;"	p	language:JavaScript	class:let
+weight	web/js/indicators.js	/^  let s8 = { key: 'volume_death_cross', name: '成交量死叉（下跌放量）', triggered: false, value: null, status: 'ok', weight: W.volume_death };$/;"	p	language:JavaScript	class:let
+weight	web/js/indicators.js	/^  let s8 = { key: 'volume_golden_cross', name: '成交量金叉（上涨放量）', triggered: false, value: null, status: 'ok', weight: W.volume_golden };$/;"	p	language:JavaScript	class:let
+weight	web/js/indicators.js	/^  let s9 = { key: 'vol_breakout', name: '放量突破', triggered: false, value: null, status: 'ok', weight: W.vol_breakout };$/;"	p	language:JavaScript	class:let
+writeLoop	internal/qos/client.go	/^func (c *QosClient) writeLoop(conn *websocket.Conn) {$/;"	f	language:Go
+writePump	internal/ws/client.go	/^func (c *Client) writePump() {$/;"	f	language:Go
+writeWait	internal/ws/client.go	/^	writeWait      = 10 * time.Second$/;"	c	language:Go
+ws	internal/ws/client.go	/^package ws$/;"	p	language:Go
+ws	internal/ws/hub.go	/^package ws$/;"	p	language:Go

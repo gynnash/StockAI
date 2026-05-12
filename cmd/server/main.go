@@ -6,12 +6,9 @@ import (
 	"os/signal"
 	"syscall"
 
-	"github.com/black-eleven/stock-monitor/internal/alert"
 	"github.com/black-eleven/stock-monitor/internal/config"
 	"github.com/black-eleven/stock-monitor/internal/db"
 	"github.com/black-eleven/stock-monitor/internal/handler"
-	"github.com/black-eleven/stock-monitor/internal/model"
-	"github.com/black-eleven/stock-monitor/internal/qos"
 	"github.com/black-eleven/stock-monitor/internal/repo"
 	"github.com/black-eleven/stock-monitor/internal/ws"
 
@@ -29,51 +26,39 @@ func main() {
 	}
 	defer database.Close()
 
-	// Repositories
+	// Repos
 	watchlistRepo := repo.NewWatchlistRepo(database)
-	alertRepo := repo.NewAlertRepo(database)
-	holdingRepo := repo.NewHoldingRepo(database)
+	signalRepo := repo.NewSignalRepo(database)
+	strategyConfigRepo := repo.NewStrategyConfigRepo(database)
+	pipelineRepo := repo.NewPipelineRepo(database)
+	dsConfigRepo := repo.NewDatasourceConfigRepo(database)
+	advisorConfigRepo := repo.NewAdvisorConfigRepo(database)
 
 	// WebSocket Hub
 	hub := ws.NewHub()
 	go hub.Run()
 
-	// QOS Client
-	qosClient := qos.NewClient(cfg.QosWsUrl)
-
-	// Alert Engine
-	alertEngine := alert.NewEngine(alertRepo, hub)
-
-	// Wire QOS callbacks
-	qosClient.OnQuote = func(q qos.Quote) {
-		mq := model.FromQosQuote(q)
-		hub.BroadcastQuote(mq)
-		alertEngine.Evaluate(mq)
-	}
-
-	// HTTP handlers
-	watchlistH := handler.NewWatchlistHandler(watchlistRepo, nil)
-	alertH := handler.NewAlertHandler(alertRepo)
-	holdingH := handler.NewHoldingHandler(holdingRepo)
-	quoteH := handler.NewQuoteHandler(qosClient)
-	klineH := handler.NewKlineHandler(qosClient)
-
+	// Router
 	r := gin.Default()
-	api := r.Group("/api")
-	watchlistH.Register(api)
-	alertH.Register(api)
-	holdingH.Register(api)
-	quoteH.Register(api)
-	klineH.Register(api)
-
-	// WebSocket endpoint
-	r.GET("/ws", func(c *gin.Context) { hub.ServeWS(c.Writer, c.Request) })
-
-	// Static files (must be last — API and WS routes match first)
 	r.Static("/css", "./web/css")
 	r.Static("/js", "./web/js")
 	r.StaticFile("/", "./web/index.html")
 	r.StaticFile("/index.html", "./web/index.html")
+
+	api := r.Group("/api")
+
+	// Handlers
+	handler.NewWatchlistHandler(watchlistRepo).Register(api)
+	handler.NewQuoteHandler().Register(api)
+	handler.NewKlineHandler().Register(api)
+	handler.NewSignalHandler(signalRepo).Register(api)
+	handler.NewStrategyHandler(strategyConfigRepo).Register(api)
+	handler.NewPipelineHandler(pipelineRepo).Register(api)
+	handler.NewDatasourceHandler(dsConfigRepo).Register(api)
+	handler.NewAdvisorHandler(advisorConfigRepo).Register(api)
+
+	// WebSocket endpoint
+	r.GET("/ws", func(c *gin.Context) { hub.ServeWS(c.Writer, c.Request) })
 
 	go func() {
 		log.Printf("Starting server on :%s", cfg.Port)
@@ -82,13 +67,9 @@ func main() {
 		}
 	}()
 
-	// Connect QOS after server is ready
-	go qosClient.Connect()
-
 	// Graceful shutdown
 	quit := make(chan os.Signal, 1)
 	signal.Notify(quit, syscall.SIGINT, syscall.SIGTERM)
 	<-quit
 	log.Println("Shutting down...")
-	qosClient.Close()
 }
