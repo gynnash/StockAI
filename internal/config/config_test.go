@@ -33,7 +33,7 @@ func TestLoadFromEnv(t *testing.T) {
 	if cfg.QosKey != "test-key" {
 		t.Errorf("expected qos key 'test-key', got %s", cfg.QosKey)
 	}
-	if cfg.QosWsUrl != "wss://api.qos.hk/ws?key=test-key" {
-		t.Errorf("unexpected ws url: %s", cfg.QosWsUrl)
+	if cfg.DataDir == "" {
+		t.Errorf("expected non-empty DataDir")
 	}
 }
