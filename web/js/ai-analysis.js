@@ -50,6 +50,61 @@ class AIAnalysisComponent {
 
     html += '<div class="ai-summary">' + escapeHtml(r.summary) + '</div>';
 
+    // Reasoning trace (collapsible)
+    if (r.reasoningTrace) {
+      html += '<div class="ai-reasoning">';
+      html += '<div class="ai-reasoning-header" onclick="this.parentElement.classList.toggle(\'open\')">' +
+        '<span>推理过程</span><span class="ai-reasoning-toggle">展开</span></div>';
+      html += '<div class="ai-reasoning-body">';
+
+      if (r.reasoningTrace.technicalEvidence && r.reasoningTrace.technicalEvidence.length > 0) {
+        html += '<div class="ai-evidence-group">' +
+          '<div class="ai-evidence-title technical">技术面证据</div>';
+        for (const e of r.reasoningTrace.technicalEvidence) {
+          html += '<div class="ai-evidence-item">' + escapeHtml(e) + '</div>';
+        }
+        html += '</div>';
+      }
+
+      if (r.reasoningTrace.fundamentalEvidence && r.reasoningTrace.fundamentalEvidence.length > 0) {
+        html += '<div class="ai-evidence-group">' +
+          '<div class="ai-evidence-title fundamental">基本面证据</div>';
+        for (const e of r.reasoningTrace.fundamentalEvidence) {
+          html += '<div class="ai-evidence-item">' + escapeHtml(e) + '</div>';
+        }
+        html += '</div>';
+      }
+
+      if (r.reasoningTrace.contradictions && r.reasoningTrace.contradictions.length > 0) {
+        html += '<div class="ai-evidence-group">' +
+          '<div class="ai-evidence-title contradiction">矛盾信号</div>';
+        for (const e of r.reasoningTrace.contradictions) {
+          html += '<div class="ai-evidence-item">' + escapeHtml(e) + '</div>';
+        }
+        html += '</div>';
+      }
+
+      if (r.reasoningTrace.selfCritique && r.reasoningTrace.selfCritique.length > 0) {
+        html += '<div class="ai-evidence-group">' +
+          '<div class="ai-evidence-title critique">自我质疑与修正</div>';
+        for (const e of r.reasoningTrace.selfCritique) {
+          html += '<div class="ai-evidence-item">' + escapeHtml(e) + '</div>';
+        }
+        html += '</div>';
+      }
+
+      if (r.reasoningTrace.keyDrivers && r.reasoningTrace.keyDrivers.length > 0) {
+        html += '<div class="ai-evidence-group">' +
+          '<div class="ai-evidence-title drivers">最终决策关键因素</div>';
+        for (const e of r.reasoningTrace.keyDrivers) {
+          html += '<div class="ai-evidence-item">' + escapeHtml(e) + '</div>';
+        }
+        html += '</div>';
+      }
+
+      html += '</div></div>';
+    }
+
     html += '<div class="ai-factors">' +
       this._factorBar('技术面', r.technicalScore, r.technicalAnalysis) +
       this._factorBar('基本面', r.fundamentalScore, r.fundamentalAnalysis) +
