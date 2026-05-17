@@ -219,3 +219,21 @@ body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-
 .reco-card-actions { margin-top: 8px; }
 .ai-analyze-btn { background: #1a2744; border-color: #1f6feb; color: #58a6ff; font-size: 11px; padding: 2px 8px; }
 .ai-analyze-btn:hover { background: #1f6feb; color: #fff; }
+
+/* Reasoning Trace */
+.ai-reasoning { margin: 12px 0; border: 1px solid #30363d; border-radius: 6px; overflow: hidden; }
+.ai-reasoning.open .ai-reasoning-body { display: block; }
+.ai-reasoning.open .ai-reasoning-toggle { transform: rotate(180deg); }
+.ai-reasoning-header { display: flex; justify-content: space-between; align-items: center; padding: 10px 14px; background: #21262d; cursor: pointer; font-size: 13px; font-weight: 500; user-select: none; }
+.ai-reasoning-header:hover { background: #30363d; }
+.ai-reasoning-toggle { font-size: 11px; color: #8b949e; transition: transform .2s; }
+.ai-reasoning-body { display: none; padding: 12px 14px; }
+.ai-evidence-group { margin-bottom: 10px; }
+.ai-evidence-group:last-child { margin-bottom: 0; }
+.ai-evidence-title { font-size: 12px; font-weight: 600; margin-bottom: 4px; padding: 2px 8px; border-radius: 3px; display: inline-block; }
+.ai-evidence-title.technical { background: #1a2744; color: #58a6ff; }
+.ai-evidence-title.fundamental { background: #1a3a2a; color: #3fb950; }
+.ai-evidence-title.contradiction { background: #3a1a1a; color: #f85149; }
+.ai-evidence-title.critique { background: #3a2a1a; color: #d29922; }
+.ai-evidence-title.drivers { background: #2a1a3a; color: #bc8cff; }
+.ai-evidence-item { padding: 3px 0 3px 12px; font-size: 12px; color: #c9d1d9; border-left: 2px solid #30363d; margin: 2px 0; line-height: 1.5; }
