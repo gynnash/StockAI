@@ -64,6 +64,70 @@ CREATE TABLE IF NOT EXISTS advisor_config (
     base_url      TEXT DEFAULT '',
     system_prompt TEXT DEFAULT ''
 );
+
+CREATE TABLE IF NOT EXISTS recommendation_records (
+    id           TEXT PRIMARY KEY,
+    symbol       TEXT NOT NULL,
+    name         TEXT NOT NULL,
+    horizon      TEXT NOT NULL DEFAULT 'mid',
+    action       TEXT NOT NULL DEFAULT 'HOLD',
+    score        REAL NOT NULL DEFAULT 0,
+    buy_score    REAL NOT NULL DEFAULT 0,
+    sell_score   REAL NOT NULL DEFAULT 0,
+    confidence   REAL NOT NULL DEFAULT 0,
+    price        REAL NOT NULL DEFAULT 0,
+    stop_loss    REAL NOT NULL DEFAULT 0,
+    take_profit  REAL NOT NULL DEFAULT 0,
+    explanations TEXT NOT NULL DEFAULT '[]',
+    buy_signals  TEXT NOT NULL DEFAULT '[]',
+    sell_signals TEXT NOT NULL DEFAULT '[]',
+    created_at   TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS stock_basic_info (
+    symbol        TEXT NOT NULL PRIMARY KEY,
+    name          TEXT NOT NULL,
+    market        TEXT NOT NULL DEFAULT '',
+    industry_lv1  TEXT DEFAULT '',
+    industry_lv2  TEXT DEFAULT '',
+    concept_tags  TEXT DEFAULT '[]',
+    list_date     TEXT DEFAULT '',
+    is_st         INTEGER DEFAULT 0,
+    is_suspended  INTEGER DEFAULT 0,
+    updated_at    TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS financial_reports (
+    symbol           TEXT NOT NULL,
+    report_period    TEXT NOT NULL,
+    disclosure_date  TEXT DEFAULT '',
+    revenue          REAL DEFAULT 0,
+    net_profit       REAL DEFAULT 0,
+    roe              REAL DEFAULT 0,
+    gross_margin     REAL DEFAULT 0,
+    eps              REAL DEFAULT 0,
+    bps              REAL DEFAULT 0,
+    cfps             REAL DEFAULT 0,
+    debt_ratio       REAL DEFAULT 0,
+    current_ratio    REAL DEFAULT 0,
+    pe_ttm           REAL DEFAULT 0,
+    pb_lf            REAL DEFAULT 0,
+    ps_ttm           REAL DEFAULT 0,
+    total_mv         REAL DEFAULT 0,
+    top10_shareholders TEXT DEFAULT '[]',
+    raw_data         TEXT DEFAULT '{}',
+    updated_at       TEXT NOT NULL,
+    PRIMARY KEY (symbol, report_period)
+);
+
+CREATE TABLE IF NOT EXISTS ai_analysis_cache (
+    symbol              TEXT NOT NULL PRIMARY KEY,
+    analysis_json       TEXT NOT NULL DEFAULT '{}',
+    data_snapshot_hash  TEXT DEFAULT '',
+    model_version       TEXT DEFAULT '',
+    created_at          TEXT NOT NULL,
+    expires_at          TEXT NOT NULL
+);
 `
 
 func Open(dataDir string) (*sql.DB, error) {

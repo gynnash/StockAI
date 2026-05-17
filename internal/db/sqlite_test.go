@@ -23,7 +23,7 @@ func TestOpenAndMigrate(t *testing.T) {
 		rows.Scan(&name)
 		tables[name] = true
 	}
-	for _, want := range []string{"alerts", "alert_logs", "holdings", "watchlist"} {
+	for _, want := range []string{"watchlist", "signals", "strategy_config", "pipelines", "datasource_config", "advisor_config", "recommendation_records", "stock_basic_info", "financial_reports", "ai_analysis_cache"} {
 		if !tables[want] {
 			t.Errorf("table %s not found", want)
 		}
