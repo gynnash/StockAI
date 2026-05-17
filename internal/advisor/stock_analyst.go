@@ -13,6 +13,15 @@ import (
 	"github.com/black-eleven/stock-monitor/internal/tushare"
 )
 
+// ReasoningTrace holds the step-by-step reasoning evidence from CoT analysis.
+type ReasoningTrace struct {
+	TechnicalEvidence   []string `json:"technicalEvidence"`
+	FundamentalEvidence []string `json:"fundamentalEvidence"`
+	SelfCritique        []string `json:"selfCritique"`
+	Contradictions      []string `json:"contradictions"`
+	KeyDrivers          []string `json:"keyDrivers"`
+}
+
 // AIAnalysisResult is the structured output from LLM analysis.
 type AIAnalysisResult struct {
 	Action             string   `json:"action"`
@@ -29,17 +38,47 @@ type AIAnalysisResult struct {
 	BuyPrice           float64  `json:"buyPrice"`
 	StopLoss           float64  `json:"stopLoss"`
 	TakeProfit         float64  `json:"takeProfit"`
+	ReasoningTrace     *ReasoningTrace `json:"reasoningTrace,omitempty"`
 }
 
-const stockAnalysisPrompt = `你是一位资深A股量化分析师。请基于以下数据对股票进行全面分析，输出严格的JSON格式结果。
+const stockAnalysisPrompt = `你是一位资深A股量化分析师。请按照以下三步思维链进行严格分析，每一步都必须给出具体的数据支撑。
 
-## 分析要求
-1. 综合技术面、基本面、消息面三个维度
-2. 给出明确的买卖建议：BUY(买入)/WATCH(关注)/HOLD(持有)/REDUCE(减仓)/SELL(卖出)
-3. 给出0-1的综合评分和置信度(0-1)
-4. 每个维度独立打分(0-1)
-5. 列出主要风险
-6. 给出建议买入价、止损价、止盈价
+## 步骤1：独立维度分析
+
+### 技术面分析
+从技术面数据JSON中提取具体数值作为证据：
+- 均线关系：当前价格与MA5/MA20的位置关系，排列形态（多头/空头/交叉）
+- 动能指标：RSI数值及所处区间（超买>70 / 超卖<30 / 中性）
+- 买卖信号：已触发的买入/卖出信号列表
+- 综合技术面评分（0-1）
+
+### 基本面分析
+从基本面数据JSON中提取具体数值作为证据：
+- 盈利能力：ROE、毛利率、净利增速的具体数值及行业对比判断
+- 估值水平：PE_TTM、PB_LF、PS_TTM的具体数值及估值高低判断
+- 成长性：营收增速、利润增速的数值及趋势判断
+- 偿债能力：负债率、流动比率
+- 综合基本面评分（0-1）
+
+### 消息面分析
+结合训练数据中的知识判断：
+- 近期是否有重大公告或事件
+- 行业政策面是利好还是利空
+- 市场情绪偏向
+- 综合消息面评分（0-1，如果信息不足则取0.5中性）
+
+## 步骤2：自我质疑与交叉验证
+
+必须回答以下问题：
+1. 技术面和基本面给出的信号是否一致？如果不一致，哪个维度更可信？为什么？
+2. 是否存在被忽略的反向证据？（例如：技术面看多但RSI已经超买；基本面优质但估值偏高）
+3. 当前分析中最薄弱的环节是什么？这如何影响置信度？
+4. 如果我的判断是错的，最可能的错误原因是什么？
+5. 基于以上质疑，是否需要上调或下调任何维度的评分？
+
+## 步骤3：修正后综合输出
+
+综合步骤1的证据和步骤2的质疑修正，给出最终判断。
 
 ## 输出JSON格式（不要markdown代码块，只输出纯JSON）
 {
@@ -49,15 +88,29 @@ const stockAnalysisPrompt = `你是一位资深A股量化分析师。请基于�
   "technicalScore": 0.82,
   "fundamentalScore": 0.75,
   "newsScore": 0.65,
-  "summary": "一句话总结",
-  "technicalAnalysis": "技术面分析(100字)",
-  "fundamentalAnalysis": "基本面分析(100字)",
-  "newsAnalysis": "消息面分析(100字)",
-  "riskWarnings": ["风险1", "风险2"],
+  "summary": "一句话给出最终判断和核心理由",
+  "technicalAnalysis": "技术面分析结论(50-80字)",
+  "fundamentalAnalysis": "基本面分析结论(50-80字)",
+  "newsAnalysis": "消息面分析结论(50-80字)",
+  "riskWarnings": ["具体风险1", "具体风险2", "具体风险3"],
   "buyPrice": 1680.00,
   "stopLoss": 1580.00,
-  "takeProfit": 1950.00
+  "takeProfit": 1950.00,
+  "reasoningTrace": {
+    "technicalEvidence": ["均线证据1", "动能证据2"],
+    "fundamentalEvidence": ["盈利能力证据1", "估值证据2"],
+    "selfCritique": ["自我质疑1", "修正说明2"],
+    "contradictions": ["发现的矛盾信号"],
+    "keyDrivers": ["最终决策最关键的因素1", "因素2"]
+  }
 }
+
+## 关键原则
+- 每一步评分必须有数据支撑，禁止拍脑袋打分
+- 步骤2的自我质疑必须真实，不能走过场
+- 如果数据不足，在相应维度明确标注并降低该维度权重
+- 置信度必须反映自我质疑中发现的问题
+- reasoningTrace中的evidence必须引用数据中的具体数值
 
 只输出JSON，不要其他内容。`
 
@@ -125,8 +178,8 @@ func (a *StockAnalyst) Analyze(symbol, name string, currentPrice float64) (*AIAn
 		{Role: "user", Content: prompt},
 	}
 
-	// Call LLM with 2000 max tokens
-	response, err := provider.ChatFull(messages, 2000, 0.3)
+	// Call LLM with 4000 max tokens
+	response, err := provider.ChatFull(messages, 4000, 0.3)
 	if err != nil {
 		return nil, fmt.Errorf("LLM call: %w", err)
 	}
