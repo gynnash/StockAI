@@ -3,14 +3,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>股票盯盘工具 — A股/美股/港股</title>
+  <title>StockAI — 智能股票推荐</title>
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
   <header class="app-header">
-    <h1 class="app-title">📊 股票盯盘工具</h1>
+    <h1 class="app-title">StockAI 智能推荐</h1>
     <nav class="tab-nav">
-      <button class="tab-btn active" data-tab="watchlist">自选股</button>
+      <button class="tab-btn active" data-tab="recommendation">推荐</button>
+      <button class="tab-btn" data-tab="watchlist">自选股</button>
       <button class="tab-btn" data-tab="kline">K线</button>
       <button class="tab-btn" data-tab="signals">信号</button>
       <button class="tab-btn" data-tab="strategy">策略</button>
@@ -22,8 +23,11 @@
   </header>
 
   <main class="tab-content">
+    <!-- Recommendation Tab -->
+    <section id="tab-recommendation" class="tab-pane active"></section>
+
     <!-- Watchlist Tab -->
-    <section id="tab-watchlist" class="tab-pane active">
+    <section id="tab-watchlist" class="tab-pane">
       <div class="watchlist-header">
         <button class="btn btn-primary" id="addWatchlistBtn">+ 添加自选股</button>
       </div>
@@ -92,6 +96,8 @@
   <script src="js/strategy-manager.js"></script>
   <script src="js/strategy-pipeline.js"></script>
   <script src="js/settings.js"></script>
+  <script src="js/recommendation.js"></script>
+  <script src="js/ai-analysis.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>

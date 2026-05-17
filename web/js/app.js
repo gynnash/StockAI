@@ -1,6 +1,6 @@
 // Global instances
 const api = new ApiClient();
-let watchlistComp, klineComp, signalComp, strategyMgr, pipelineEditor, settingsPanel;
+let recoComp, aiAnalysisComp, watchlistComp, klineComp, signalComp, strategyMgr, pipelineEditor, settingsPanel;
 
 // Tab switching
 document.querySelectorAll('.tab-btn').forEach(btn => {
@@ -32,6 +32,11 @@ async function init() {
   api.connectWs();
 
   // Init components
+  recoComp = new RecommendationComponent(api);
+  await recoComp.init();
+
+  aiAnalysisComp = new AIAnalysisComponent(api);
+
   klineComp = new KlineComponent(api);
   klineComp.init();
 

@@ -95,6 +95,69 @@ body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-
 /* Empty State */
 .empty-state { text-align: center; padding: 60px 20px; color: #8b949e; font-size: 16px; }
 
+/* Recommendation Tab */
+.reco-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+.reco-intervals { display: flex; gap: 4px; }
+.reco-intervals .interval-btn { padding: 6px 16px; border: 1px solid #30363d; background: transparent; color: #8b949e; border-radius: 4px; cursor: pointer; font-size: 13px; }
+.reco-intervals .interval-btn.active { background: #1f6feb; border-color: #1f6feb; color: #fff; }
+.reco-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; min-height: 400px; }
+.reco-left { overflow-y: auto; max-height: 70vh; }
+.reco-right { background: #161b22; border-radius: 8px; padding: 20px; border: 1px solid #30363d; overflow-y: auto; max-height: 70vh; }
+.reco-summary { display: flex; gap: 16px; padding: 10px 0; margin-bottom: 8px; font-size: 13px; }
+.reco-stat { padding: 2px 10px; border-radius: 10px; }
+.reco-stat.buy { background: #1a3a2a; color: #3fb950; }
+.reco-stat.watch { background: #3a2a1a; color: #d29922; }
+.reco-stat.total { background: #21262d; color: #8b949e; }
+
+.reco-cards { display: flex; flex-direction: column; gap: 8px; }
+.reco-card { padding: 14px 16px; background: #161b22; border: 1px solid #30363d; border-radius: 8px; cursor: pointer; transition: all .2s; }
+.reco-card:hover { border-color: #58a6ff; }
+.reco-card.action-buy { border-left: 3px solid #3fb950; }
+.reco-card.action-watch { border-left: 3px solid #d29922; }
+.reco-card.action-sell { border-left: 3px solid #f85149; }
+.reco-card.action-reduce { border-left: 3px solid #d29922; }
+.reco-card-header { display: flex; align-items: baseline; gap: 8px; margin-bottom: 6px; }
+.reco-name { font-weight: 600; font-size: 14px; }
+.reco-symbol { font-size: 12px; color: #8b949e; }
+.reco-price { font-size: 14px; color: #e6edf3; margin-left: auto; }
+.reco-card-body { display: flex; align-items: center; gap: 12px; margin-bottom: 6px; }
+.reco-action { padding: 2px 10px; border-radius: 4px; font-size: 12px; font-weight: 600; }
+.reco-action.action-buy { background: #1a3a2a; color: #3fb950; }
+.reco-action.action-watch { background: #3a2a1a; color: #d29922; }
+.reco-action.action-hold { background: #21262d; color: #8b949e; }
+.reco-action.action-reduce { background: #3a2a1a; color: #d29922; }
+.reco-action.action-sell { background: #3a1a1a; color: #f85149; }
+.reco-score { font-size: 18px; font-weight: 700; }
+.reco-confidence { font-size: 12px; color: #8b949e; }
+.reco-card-footer { display: flex; gap: 12px; font-size: 12px; }
+.reco-factor { color: #8b949e; }
+.reco-sl { color: #f85149; }
+.reco-tp { color: #3fb950; }
+
+.reco-detail-score { display: flex; align-items: center; gap: 12px; margin: 12px 0; }
+.reco-action-lg { padding: 4px 16px; border-radius: 4px; font-size: 16px; font-weight: 700; }
+.reco-action-lg.action-buy { background: #1a3a2a; color: #3fb950; }
+.reco-action-lg.action-watch { background: #3a2a1a; color: #d29922; }
+.reco-action-lg.action-hold { background: #21262d; color: #8b949e; }
+.reco-action-lg.action-reduce { background: #3a2a1a; color: #d29922; }
+.reco-action-lg.action-sell { background: #3a1a1a; color: #f85149; }
+.reco-score-lg { font-size: 32px; font-weight: 700; }
+.reco-confidence-lg { font-size: 13px; color: #8b949e; }
+
+.reco-factors { margin: 12px 0; }
+.factor-bar { margin: 6px 0; position: relative; height: 20px; background: #21262d; border-radius: 4px; overflow: hidden; }
+.factor-fill { position: absolute; left: 0; top: 0; height: 100%; border-radius: 4px; transition: width .3s; }
+.factor-label { position: absolute; left: 8px; top: 2px; font-size: 12px; color: #e6edf3; z-index: 1; }
+.factor-value { position: absolute; right: 8px; top: 2px; font-size: 12px; color: #e6edf3; z-index: 1; }
+
+.reco-risk { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 12px 0; padding: 12px; background: #0d1117; border-radius: 6px; }
+.risk-item span { display: block; font-size: 12px; color: #8b949e; }
+.risk-item strong { font-size: 16px; }
+
+.reco-explanations { margin-top: 12px; }
+.reco-explanations h4 { font-size: 13px; color: #8b949e; margin-bottom: 8px; }
+.reco-explanation { padding: 6px 0; font-size: 13px; border-bottom: 1px solid #21262d; }
+
 /* Kline intervals */
 .symbol-selector { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
 .symbol-selector select { padding: 6px 12px; background: #161b22; border: 1px solid #30363d; border-radius: 6px; color: #e6edf3; font-size: 14px; }
@@ -123,3 +186,36 @@ body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-
 .analysis-card-header .price { font-size: 14px; color: #8b949e; margin-left: 8px; }
 .analysis-card-signals { font-size: 13px; }
 .analysis-detail { background: #161b22; border-radius: 8px; padding: 20px; margin-top: 12px; }
+
+/* AI Analysis */
+.ai-result { padding: 4px 0; }
+.ai-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+.ai-badge { background: #1a2744; color: #58a6ff; padding: 2px 10px; border-radius: 4px; font-size: 12px; font-weight: 600; }
+.ai-model { font-size: 11px; color: #484f58; }
+.ai-score-row { display: flex; align-items: center; gap: 12px; margin: 8px 0; }
+.ai-score-big { font-size: 36px; font-weight: 700; color: #e6edf3; }
+.ai-confidence { font-size: 13px; color: #8b949e; }
+.ai-summary { padding: 12px; background: #0d1117; border-radius: 6px; margin: 12px 0; font-size: 14px; line-height: 1.6; }
+.ai-factors { margin: 12px 0; }
+.ai-factor { margin-bottom: 12px; }
+.ai-factor-header { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 4px; }
+.ai-factor-header span:first-child { color: #e6edf3; font-weight: 500; }
+.ai-factor-text { font-size: 12px; color: #8b949e; margin-top: 4px; line-height: 1.5; }
+.ai-risks { margin: 12px 0; }
+.ai-risks h4 { font-size: 13px; color: #f85149; margin-bottom: 6px; }
+.ai-risk-item { padding: 4px 0; font-size: 13px; color: #d29922; border-bottom: 1px solid #21262d; }
+.ai-disclaimer { font-size: 11px; color: #484f58; text-align: center; margin-top: 12px; padding-top: 8px; border-top: 1px solid #21262d; }
+
+.ai-loading { text-align: center; padding: 40px 20px; }
+.ai-loading-spinner { width: 40px; height: 40px; border: 3px solid #30363d; border-top-color: #58a6ff; border-radius: 50%; animation: ai-spin 1s linear infinite; margin: 0 auto 16px; }
+@keyframes ai-spin { to { transform: rotate(360deg); } }
+.ai-loading-text { font-size: 14px; color: #e6edf3; margin-bottom: 12px; }
+.ai-loading-steps { font-size: 12px; color: #8b949e; line-height: 1.8; }
+.ai-loading-steps div { animation: ai-fade 1.5s ease-in-out infinite; }
+.ai-loading-steps div:nth-child(2) { animation-delay: 0.5s; }
+.ai-loading-steps div:nth-child(3) { animation-delay: 1s; }
+@keyframes ai-fade { 0%, 100% { opacity: 0.4; } 50% { opacity: 1; } }
+
+.reco-card-actions { margin-top: 8px; }
+.ai-analyze-btn { background: #1a2744; border-color: #1f6feb; color: #58a6ff; font-size: 11px; padding: 2px 8px; }
+.ai-analyze-btn:hover { background: #1f6feb; color: #fff; }

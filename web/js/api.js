@@ -112,4 +112,20 @@ class ApiClient {
   async getKline(symbol, interval = '1d', count = 200) {
     return this.get(`/api/kline/${symbol}?interval=${interval}&count=${count}`);
   }
+
+  async getRecommendations(interval = '1d') {
+    return this.get(`/api/recommendations?interval=${interval}`);
+  }
+
+  async refreshRecommendations(interval = '1d') {
+    return this.post(`/api/recommendations/refresh?interval=${interval}`);
+  }
+
+  async aiAnalyze(symbol, name, price) {
+    return this.post('/api/ai/analyze', { symbol, name, price });
+  }
+
+  async getAIAnalysis(symbol) {
+    return this.get('/api/ai/analysis/' + symbol);
+  }
 }
