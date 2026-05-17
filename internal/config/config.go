@@ -10,7 +10,8 @@ type Config struct {
 	QosKey       string
 	DataDir      string
 	QosWsUrl     string
-	TushareToken string
+	TushareToken     string
+	AkshareServiceURL string
 }
 
 func Load() *Config {
@@ -29,13 +30,19 @@ func Load() *Config {
 	}
 	tushareToken := os.Getenv("TUSHARE_TOKEN")
 
+	akshareURL := os.Getenv("AKSHARE_SERVICE_URL")
+	if akshareURL == "" {
+		akshareURL = "http://localhost:8500"
+	}
+
 	absDataDir, _ := filepath.Abs(dataDir)
 
 	return &Config{
-		Port:         port,
-		QosKey:       qosKey,
-		DataDir:      absDataDir,
-		QosWsUrl:     qosWsUrl,
-		TushareToken: tushareToken,
+		Port:              port,
+		QosKey:            qosKey,
+		DataDir:           absDataDir,
+		QosWsUrl:          qosWsUrl,
+		TushareToken:      tushareToken,
+		AkshareServiceURL: akshareURL,
 	}
 }

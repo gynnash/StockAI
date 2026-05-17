@@ -8,6 +8,7 @@ import (
 	"time"
 
 	"github.com/black-eleven/stock-monitor/internal/advisor"
+	"github.com/black-eleven/stock-monitor/internal/akshare"
 	"github.com/black-eleven/stock-monitor/internal/config"
 	"github.com/black-eleven/stock-monitor/internal/db"
 	"github.com/black-eleven/stock-monitor/internal/engine"
@@ -79,7 +80,8 @@ func main() {
 	// AI Stock Analysis
 	tushareClient := tushare.NewClient(cfg.TushareToken)
 	aiAnalysisRepo := repo.NewAIAnalysisCacheRepo(database)
-	stockAnalyst := advisor.NewStockAnalyst(tushareClient, qosClient, aiAnalysisRepo, advisorConfigRepo)
+	akshareClient := akshare.NewClient(cfg.AkshareServiceURL)
+	stockAnalyst := advisor.NewStockAnalyst(tushareClient, qosClient, akshareClient, aiAnalysisRepo, advisorConfigRepo)
 	handler.NewAIAnalysisHandler(stockAnalyst).Register(api)
 	handler.NewRecommendationHandler(recommendEngine, recommendationRepo, watchlistRepo).Register(api)
 

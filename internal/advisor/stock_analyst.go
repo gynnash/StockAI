@@ -7,6 +7,7 @@ import (
 	"math"
 	"time"
 
+	"github.com/black-eleven/stock-monitor/internal/akshare"
 	"github.com/black-eleven/stock-monitor/internal/indicator"
 	"github.com/black-eleven/stock-monitor/internal/model"
 	"github.com/black-eleven/stock-monitor/internal/qos"
@@ -119,6 +120,7 @@ const stockAnalysisPrompt = `你是一位资深A股量化分析师。请按照�
 type StockAnalyst struct {
 	tushareCli *tushare.Client
 	qosCli     *qos.QosClient
+	akshareCli *akshare.Client
 	cacheRepo  *repo.AIAnalysisCacheRepo
 	configRepo *repo.AdvisorConfigRepo
 }
@@ -126,12 +128,14 @@ type StockAnalyst struct {
 func NewStockAnalyst(
 	tushareCli *tushare.Client,
 	qosCli *qos.QosClient,
+	akshareCli *akshare.Client,
 	cacheRepo *repo.AIAnalysisCacheRepo,
 	configRepo *repo.AdvisorConfigRepo,
 ) *StockAnalyst {
 	return &StockAnalyst{
 		tushareCli: tushareCli,
 		qosCli:     qosCli,
+		akshareCli: akshareCli,
 		cacheRepo:  cacheRepo,
 		configRepo: configRepo,
 	}
@@ -168,10 +172,11 @@ func (a *StockAnalyst) Analyze(symbol, name string, currentPrice float64) (*AIAn
 	// Gather data
 	fundamentalData := a.gatherFundamentals(symbol)
 	technicalData := a.gatherTechnical(symbol)
-	dataSnapshot := fmt.Sprintf("%s:%s:%.2f", fundamentalData, technicalData, currentPrice)
+	newsData := a.gatherNews(symbol)
+	dataSnapshot := fmt.Sprintf("%s:%s:%s:%.2f", fundamentalData, technicalData, newsData, currentPrice)
 
 	// Build prompt
-	prompt := a.buildPrompt(symbol, name, currentPrice, fundamentalData, technicalData)
+	prompt := a.buildPrompt(symbol, name, currentPrice, fundamentalData, technicalData, newsData)
 
 	provider := a.loadProvider()
 	messages := []Message{
@@ -443,10 +448,48 @@ func (a *StockAnalyst) gatherTechnical(symbol string) string {
 	return string(b)
 }
 
-func (a *StockAnalyst) buildPrompt(symbol, name string, price float64, fundamental, technical string) string {
+func (a *StockAnalyst) gatherNews(symbol string) string {
+	if a.akshareCli == nil {
+		return `{"status":"无消息面数据源"}`
+	}
+	result := map[string]any{}
+
+	if news, err := a.akshareCli.FetchNews(symbol); err == nil && len(news) > 0 {
+		items := []map[string]any{}
+		for _, n := range news {
+			items = append(items, map[string]any{
+				"title": n.Title, "source": n.Source, "time": n.Time,
+			})
+		}
+		result["news"] = items
+	}
+
+	if ann, err := a.akshareCli.FetchAnnouncements(symbol); err == nil && len(ann) > 0 {
+		limit := 5
+		if len(ann) < limit {
+			limit = len(ann)
+		}
+		result["announcements"] = ann[:limit]
+	}
+
+	if research, err := a.akshareCli.FetchResearch(symbol); err == nil && len(research) > 0 {
+		items := []map[string]any{}
+		for _, r := range research {
+			items = append(items, map[string]any{
+				"title": r.Title, "org": r.Org, "date": r.Date, "rating": r.Rating,
+			})
+		}
+		result["research"] = items
+	}
+
+	b, _ := json.Marshal(result)
+	return string(b)
+}
+
+func (a *StockAnalyst) buildPrompt(symbol, name string, price float64, fundamental, technical, news string) string {
 	return fmt.Sprintf(
-		"股票代码: %s\n股票名称: %s\n当前价格: %.2f\n\n基本面数据(JSON):\n%s\n\n技术面数据(JSON):\n%s\n\n请根据以上数据进行分析，输出JSON。",
-		symbol, name, price, fundamental, technical,
+		"股票代码: %s\n股票名称: %s\n当前价格: %.2f\n\n基本面数据(JSON):\n%s\n\n技术面数据(JSON):\n%s\n\n消息面数据(JSON):\n%s\n\n请根据以上数据进行分析，输出JSON。",
+		symbol, name, price, fundamental, technical, news,
 	)
 }
 
