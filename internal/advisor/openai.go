@@ -22,11 +22,15 @@ func NewOpenAIProvider(apiKey, model, baseURL string) *OpenAIProvider {
 func (p *OpenAIProvider) Name() string { return "openai" }
 
 func (p *OpenAIProvider) Chat(messages []Message) (string, error) {
+	return p.ChatFull(messages, 200, 0.3)
+}
+
+func (p *OpenAIProvider) ChatFull(messages []Message, maxTokens int, temperature float64) (string, error) {
 	body := map[string]any{
-		"model": p.model,
-		"messages": messages,
-		"max_tokens": 200,
-		"temperature": 0.3,
+		"model":       p.model,
+		"messages":    messages,
+		"max_tokens":  maxTokens,
+		"temperature": temperature,
 	}
 	jsonBody, _ := json.Marshal(body)
 
@@ -35,12 +39,14 @@ func (p *OpenAIProvider) Chat(messages []Message) (string, error) {
 	req.Header.Set("Authorization", "Bearer "+p.apiKey)
 
 	resp, err := http.DefaultClient.Do(req)
-	if err != nil { return "", fmt.Errorf("openai request: %w", err) }
+	if err != nil {
+		return "", fmt.Errorf("openai request: %w", err)
+	}
 	defer resp.Body.Close()
 
 	var result struct {
 		Choices []struct {
-			Message struct { Content string `json:"content"` } `json:"message"`
+			Message struct{ Content string `json:"content"` } `json:"message"`
 		} `json:"choices"`
 	}
 	if err := json.NewDecoder(resp.Body).Decode(&result); err != nil {
