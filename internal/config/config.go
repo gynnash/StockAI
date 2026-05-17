@@ -6,10 +6,11 @@ import (
 )
 
 type Config struct {
-	Port     string
-	QosKey   string
-	DataDir  string
-	QosWsUrl string
+	Port         string
+	QosKey       string
+	DataDir      string
+	QosWsUrl     string
+	TushareToken string
 }
 
 func Load() *Config {
@@ -26,12 +27,15 @@ func Load() *Config {
 	if dataDir == "" {
 		dataDir = "data"
 	}
+	tushareToken := os.Getenv("TUSHARE_TOKEN")
+
 	absDataDir, _ := filepath.Abs(dataDir)
 
 	return &Config{
-		Port:     port,
-		QosKey:   qosKey,
-		DataDir:  absDataDir,
-		QosWsUrl: qosWsUrl,
+		Port:         port,
+		QosKey:       qosKey,
+		DataDir:      absDataDir,
+		QosWsUrl:     qosWsUrl,
+		TushareToken: tushareToken,
 	}
 }
