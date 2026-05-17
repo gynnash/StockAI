@@ -4,6 +4,7 @@ import (
 	"crypto/sha256"
 	"encoding/json"
 	"fmt"
+	"math"
 	"time"
 
 	"github.com/black-eleven/stock-monitor/internal/indicator"
@@ -212,48 +213,227 @@ func (a *StockAnalyst) Analyze(symbol, name string, currentPrice float64) (*AIAn
 
 func (a *StockAnalyst) gatherFundamentals(symbol string) string {
 	if a.tushareCli == nil {
-		return "无基本面数据"
+		return `{"status":"无基本面数据源"}`
 	}
 	tsCode := toTushareCode(symbol)
-	data, err := a.tushareCli.FinaIndicator(tsCode, "", "")
-	if err != nil || data == nil || len(data.Items) == 0 {
-		return "无基本面数据"
+	result := map[string]any{}
+
+	// 1. Stock basic info (industry, list date, HS300)
+	if data, err := a.tushareCli.StockBasic(""); err == nil && data != nil && len(data.Items) > 0 {
+		items := tushare.MapItems(data)
+		for _, item := range items {
+			if strVal(item, "ts_code") == tsCode {
+				result["industry"] = strVal(item, "industry")
+				result["listDate"] = strVal(item, "list_date")
+				result["isHS300"] = strVal(item, "is_hs")
+				break
+			}
+		}
 	}
-	items := tushare.MapItems(data)
-	if len(items) == 0 {
-		return "无基本面数据"
+
+	// 2. Financial indicators (latest 4 periods for trend analysis)
+	if data, err := a.tushareCli.FinaIndicator(tsCode, "", ""); err == nil && data != nil && len(data.Items) > 0 {
+		items := tushare.MapItems(data)
+		limit := 4
+		if len(items) < limit {
+			limit = len(items)
+		}
+		latest := items[0]
+		result["roe"] = floatVal(latest, "roe")
+		result["grossMargin"] = floatVal(latest, "grossprofit_margin")
+		result["netMargin"] = floatVal(latest, "netprofit_margin")
+		result["debtRatio"] = floatVal(latest, "debt_to_assets")
+		result["currentRatio"] = floatVal(latest, "current_ratio")
+		result["pe_ttm"] = floatVal(latest, "pe_ttm")
+		result["pb_lf"] = floatVal(latest, "pb_lf")
+		result["ps_ttm"] = floatVal(latest, "ps_ttm")
+		result["totalMv"] = floatVal(latest, "total_mv")
+		result["eps"] = floatVal(latest, "eps")
+		result["bps"] = floatVal(latest, "bps")
+
+		trends := map[string][]float64{}
+		for i := 0; i < limit; i++ {
+			trends["roeTrend"] = append(trends["roeTrend"], floatVal(items[i], "roe"))
+			trends["revenueYoYTrend"] = append(trends["revenueYoYTrend"], floatVal(items[i], "revenue_yoy"))
+			trends["profitYoYTrend"] = append(trends["profitYoYTrend"], floatVal(items[i], "netprofit_yoy"))
+		}
+		result["trends"] = trends
 	}
-	b, _ := json.Marshal(items[0])
+
+	// 3. Income statement (latest 4 periods)
+	if data, err := a.tushareCli.Income(tsCode, "", ""); err == nil && data != nil && len(data.Items) > 0 {
+		items := tushare.MapItems(data)
+		limit := 4
+		if len(items) < limit {
+			limit = len(items)
+		}
+		result["revenue"] = floatVal(items[0], "revenue")
+		result["netIncome"] = floatVal(items[0], "n_income")
+		revTrend := []float64{}
+		for i := 0; i < limit; i++ {
+			revTrend = append(revTrend, floatVal(items[i], "revenue"))
+		}
+		result["revenueTrend"] = revTrend
+	}
+
+	// 4. Balance sheet (latest)
+	if data, err := a.tushareCli.BalanceSheet(tsCode, "", ""); err == nil && data != nil && len(data.Items) > 0 {
+		items := tushare.MapItems(data)
+		latest := items[0]
+		result["totalAssets"] = floatVal(latest, "total_assets")
+		result["totalLiab"] = floatVal(latest, "total_liab")
+		result["totalEquity"] = floatVal(latest, "total_hldr_eqy_inc_min_int")
+		result["assetLiabilityRatio"] = 0.0
+		if result["totalAssets"].(float64) > 0 {
+			result["assetLiabilityRatio"] = result["totalLiab"].(float64) / result["totalAssets"].(float64)
+		}
+	}
+
+	// 5. Cash flow (latest)
+	if data, err := a.tushareCli.CashFlow(tsCode, "", ""); err == nil && data != nil && len(data.Items) > 0 {
+		items := tushare.MapItems(data)
+		latest := items[0]
+		result["operatingCF"] = floatVal(latest, "n_cashflow_act")
+		result["investingCF"] = floatVal(latest, "n_cashflow_inv_act")
+		result["financingCF"] = floatVal(latest, "n_cashflow_fin_act")
+		result["freeCF"] = floatVal(latest, "c_fr_sale_sg")
+	}
+
+	// 6. Top 10 shareholders
+	if data, err := a.tushareCli.Top10Holders(tsCode, ""); err == nil && data != nil && len(data.Items) > 0 {
+		items := tushare.MapItems(data)
+		totalRatio := 0.0
+		holders := []map[string]any{}
+		for i, item := range items {
+			if i >= 10 {
+				break
+			}
+			ratio := floatVal(item, "hold_ratio")
+			totalRatio += ratio
+			holders = append(holders, map[string]any{
+				"name":  strVal(item, "holder_name"),
+				"ratio": ratio,
+			})
+		}
+		result["top10Concentration"] = totalRatio
+		result["topHolders"] = holders
+	}
+
+	// 7. Price limits
+	if data, err := a.tushareCli.StkLimit(tsCode, time.Now().Format("20060102"), time.Now().Format("20060102")); err == nil && data != nil && len(data.Items) > 0 {
+		items := tushare.MapItems(data)
+		result["upLimit"] = floatVal(items[0], "up_limit")
+		result["downLimit"] = floatVal(items[0], "down_limit")
+	}
+
+	b, _ := json.Marshal(result)
 	return string(b)
 }
 
 func (a *StockAnalyst) gatherTechnical(symbol string) string {
 	if a.qosCli == nil {
-		return "无技术面数据"
+		return `{"status":"无技术面数据源"}`
 	}
-	raw, err := a.qosCli.FetchHistoryKlineCached(symbol, 240, 60)
+	raw, err := a.qosCli.FetchHistoryKlineCached(symbol, 240, 80)
 	if err != nil || len(raw) == 0 {
-		return "无技术面数据"
+		return `{"status":"K线数据获取失败"}`
 	}
 	bars := parseKlineBarsFromRaw(raw)
 	if len(bars) < 20 {
-		return "K线数据不足"
+		return `{"status":"K线数据不足（需至少20根）"}`
 	}
 	indicator.SortBarsByTime(bars)
+	last := len(bars) - 1
+
+	ma5 := indicator.MA(bars, 5)
+	ma20 := indicator.MA(bars, 20)
+	ma60 := indicator.MA(bars, 60)
+	rsiVals := indicator.RSI(bars, 14)
+
+	macdRes := indicator.MACD(bars, 12, 26, 9)
+	macdDIF, macdDEA, macdHist, macdPrevHist := 0.0, 0.0, 0.0, 0.0
+	if macdRes != nil && last >= 0 {
+		macdDIF = macdRes.DIF[last]
+		macdDEA = macdRes.DEA[last]
+		macdHist = macdRes.MACD[last]
+		if last >= 1 {
+			macdPrevHist = macdRes.MACD[last-1]
+		}
+	}
+
+	avgVol5, avgVol20 := 0.0, 0.0
+	for i := last; i >= last-4 && i >= 0; i-- {
+		avgVol5 += bars[i].V * bars[i].Cl
+	}
+	avgVol5 /= 5
+	for i := last; i >= last-19 && i >= 0; i-- {
+		avgVol20 += bars[i].V * bars[i].Cl
+	}
+	avgVol20 /= 20
+	curVol := bars[last].V * bars[last].Cl
+	volRatio := 0.0
+	if avgVol20 > 0 {
+		volRatio = curVol / avgVol20
+	}
+
+	upVol, upDays, downVol, downDays := 0.0, 0, 0.0, 0
+	for i := last; i >= last-4 && i >= 0; i-- {
+		if bars[i].Cl >= bars[i].O {
+			upVol += bars[i].V * bars[i].Cl
+			upDays++
+		} else {
+			downVol += bars[i].V * bars[i].Cl
+			downDays++
+		}
+	}
+
+	volatility := 0.0
+	for i := last; i > last-10 && i >= 0; i-- {
+		volatility += math.Abs(bars[i].Cl-bars[i].O) / bars[i].O
+	}
+	volatility /= 10
+
+	support, resistance := bars[last].L, bars[last].H
+	for i := last; i >= last-19 && i >= 0; i-- {
+		if bars[i].L < support {
+			support = bars[i].L
+		}
+		if bars[i].H > resistance {
+			resistance = bars[i].H
+		}
+	}
 
 	buyResult := indicator.EvaluateBuySignals(bars)
 	sellResult := indicator.EvaluateSellSignals(bars)
 
-	latest := bars[len(bars)-1]
-	rsiVals := indicator.RSI(bars, 14)
-	ma5 := indicator.MA(bars, 5)
-	ma20 := indicator.MA(bars, 20)
-
 	techSummary := map[string]any{
-		"price":       latest.Cl,
+		"price":       bars[last].Cl,
+		"open":        bars[last].O,
+		"high":        bars[last].H,
+		"low":         bars[last].L,
 		"ma5":         lastOrZero(ma5),
 		"ma20":        lastOrZero(ma20),
+		"ma60":        lastOrZero(ma60),
+		"maAlignment": describeMAAlignment(ma5, ma20, ma60, last),
 		"rsi14":       lastOrZero(rsiVals),
+		"rsiZone":     describeRSIZone(lastOrZero(rsiVals)),
+		"macd": map[string]any{
+			"dif":      macdDIF,
+			"dea":      macdDEA,
+			"hist":     macdHist,
+			"prevHist": macdPrevHist,
+			"status":   describeMACDStatus(macdDIF, macdDEA),
+		},
+		"volume": map[string]any{
+			"currentTurnover": curVol,
+			"avgVol5":         avgVol5,
+			"avgVol20":        avgVol20,
+			"volRatio":        volRatio,
+			"upDownRatio":     describeVolumeRatio(upVol, upDays, downVol, downDays),
+		},
+		"volatility":  volatility,
+		"support":     support,
+		"resistance":  resistance,
 		"buyScore":    signalPct(buyResult),
 		"sellScore":   signalPct(sellResult),
 		"buySignals":  triggeredNames(buyResult),
@@ -332,6 +512,95 @@ func triggeredNames(r *indicator.SignalResult) []string {
 		}
 	}
 	return names
+}
+
+func describeMAAlignment(ma5, ma20, ma60 []float64, last int) string {
+	if last < 0 || ma5[last] == 0 || ma20[last] == 0 || ma60[last] == 0 {
+		return "数据不足"
+	}
+	if ma5[last] > ma20[last] && ma20[last] > ma60[last] {
+		return "多头排列(MA5>MA20>MA60)"
+	}
+	if ma5[last] < ma20[last] && ma20[last] < ma60[last] {
+		return "空头排列(MA5<MA20<MA60)"
+	}
+	return "交叉/震荡"
+}
+
+func describeRSIZone(rsi float64) string {
+	switch {
+	case rsi > 80:
+		return "极度超买"
+	case rsi > 70:
+		return "超买"
+	case rsi < 20:
+		return "极度超卖"
+	case rsi < 30:
+		return "超卖"
+	default:
+		return "中性"
+	}
+}
+
+func describeMACDStatus(dif, dea float64) string {
+	if dif > dea {
+		return "多头(DIF>DEA)"
+	}
+	return "空头(DIF<DEA)"
+}
+
+func describeVolumeRatio(upVol float64, upDays int, downVol float64, downDays int) string {
+	if upDays == 0 || downDays == 0 {
+		return "数据不足"
+	}
+	avgUp := upVol / float64(upDays)
+	avgDown := downVol / float64(downDays)
+	if avgUp > avgDown*1.2 {
+		return "上涨放量"
+	}
+	if avgDown > avgUp*1.2 {
+		return "下跌放量"
+	}
+	return "量价均衡"
+}
+
+func strVal(item map[string]any, key string) string {
+	if item == nil {
+		return ""
+	}
+	v, ok := item[key]
+	if !ok || v == nil {
+		return ""
+	}
+	switch s := v.(type) {
+	case string:
+		return s
+	default:
+		return fmt.Sprintf("%v", s)
+	}
+}
+
+func floatVal(item map[string]any, key string) float64 {
+	if item == nil {
+		return 0
+	}
+	v, ok := item[key]
+	if !ok || v == nil {
+		return 0
+	}
+	switch f := v.(type) {
+	case float64:
+		return f
+	case string:
+		var val float64
+		json.Unmarshal([]byte(f), &val)
+		return val
+	case json.Number:
+		val, _ := f.Float64()
+		return val
+	default:
+		return 0
+	}
 }
 
 func extractJSON(s string) string {
