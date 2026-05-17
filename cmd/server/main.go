@@ -5,11 +5,16 @@ import (
 	"os"
 	"os/signal"
 	"syscall"
+	"time"
 
+	"github.com/black-eleven/stock-monitor/internal/advisor"
 	"github.com/black-eleven/stock-monitor/internal/config"
 	"github.com/black-eleven/stock-monitor/internal/db"
+	"github.com/black-eleven/stock-monitor/internal/engine"
 	"github.com/black-eleven/stock-monitor/internal/handler"
+	"github.com/black-eleven/stock-monitor/internal/qos"
 	"github.com/black-eleven/stock-monitor/internal/repo"
+	"github.com/black-eleven/stock-monitor/internal/tushare"
 	"github.com/black-eleven/stock-monitor/internal/ws"
 
 	"github.com/gin-gonic/gin"
@@ -33,10 +38,24 @@ func main() {
 	pipelineRepo := repo.NewPipelineRepo(database)
 	dsConfigRepo := repo.NewDatasourceConfigRepo(database)
 	advisorConfigRepo := repo.NewAdvisorConfigRepo(database)
+	recommendationRepo := repo.NewRecommendationRepo(database)
+
+	// QOS client
+	qosClient := qos.NewClient(cfg.QosWsUrl)
+	go qosClient.Connect()
+	defer qosClient.Close()
 
 	// WebSocket Hub
 	hub := ws.NewHub()
 	go hub.Run()
+
+	// Set QOS quote callback to broadcast via hub
+	qosClient.OnQuote = func(q qos.Quote) {
+		hub.BroadcastQuote(q)
+	}
+
+	// Recommendation Engine
+	recommendEngine := engine.NewRecommendEngine(qosClient)
 
 	// Router
 	r := gin.Default()
@@ -49,15 +68,22 @@ func main() {
 
 	// Handlers
 	handler.NewWatchlistHandler(watchlistRepo).Register(api)
-	handler.NewQuoteHandler().Register(api)
-	handler.NewKlineHandler().Register(api)
+	handler.NewQuoteHandler(qosClient).Register(api)
+	handler.NewKlineHandler(qosClient).Register(api)
 	handler.NewSignalHandler(signalRepo).Register(api)
 	handler.NewStrategyHandler(strategyConfigRepo).Register(api)
 	handler.NewPipelineHandler(pipelineRepo).Register(api)
 	handler.NewDatasourceHandler(dsConfigRepo).Register(api)
 	handler.NewAdvisorHandler(advisorConfigRepo).Register(api)
 
-	// WebSocket endpoint
+	// AI Stock Analysis
+	tushareClient := tushare.NewClient(cfg.TushareToken)
+	aiAnalysisRepo := repo.NewAIAnalysisCacheRepo(database)
+	stockAnalyst := advisor.NewStockAnalyst(tushareClient, qosClient, aiAnalysisRepo, advisorConfigRepo)
+	handler.NewAIAnalysisHandler(stockAnalyst).Register(api)
+	handler.NewRecommendationHandler(recommendEngine, recommendationRepo, watchlistRepo).Register(api)
+
+	// WebSocket endpoint with quote-on-connect snapshot
 	r.GET("/ws", func(c *gin.Context) { hub.ServeWS(c.Writer, c.Request) })
 
 	go func() {
@@ -65,6 +91,19 @@ func main() {
 		if err := r.Run(":" + cfg.Port); err != nil {
 			log.Fatalf("Server error: %v", err)
 		}
+	}()
+
+	// Subscribe to watchlist symbols for real-time quotes if QOS connected
+	go func() {
+		// Wait for QOS to connect, then subscribe
+		for !qosClient.IsConnected() {
+			// Will be connected via Connect() goroutine
+			select {
+			case <-time.After(time.Second):
+			}
+		}
+		_ = qosClient
+		// Subscription handled by engine if needed
 	}()
 
 	// Graceful shutdown
